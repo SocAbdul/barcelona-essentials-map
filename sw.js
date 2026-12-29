@@ -1,5 +1,5 @@
-const C = "bcnsos-v6";
-const CORE = ["./", "index.html", "data/places.js?v=6", "manifest.json?v=6"];
+const C = "bcnsos-v7";
+const CORE = ["./", "index.html", "data/places.js?v=7", "manifest.json?v=7"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(

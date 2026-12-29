@@ -6,7 +6,7 @@
 <meta property="og:title" content="BCN SOS — Barcelona Essentials Map">
 <meta property="og:description" content="12.369 punts oficials en un sol mapa: tot l'essencial de Barcelona a prop teu.">
 <meta property="og:image" content="https://socabdul.github.io/barcelona-essentials-map/assets/cover.png">
-<link rel="manifest" href="manifest.json?v=6">
+<link rel="manifest" href="manifest.json?v=7">
 <meta name="theme-color" content="#0b5cad">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🆘</text></svg>">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -126,11 +126,11 @@ footer a{color:var(--accent);font-weight:700}
 <footer id="t-footer"></footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data/places.js?v=6"></script>
+<script src="data/places.js?v=7"></script>
 <script>
 const I18N={
 ca:{title:"tot l'essencial de Barcelona a prop teu",sub:"{total} punts oficials de Barcelona en un sol mapa. Gratuït i sense registre. Toca el mapa o usa la teva ubicació.",
-geo:"📍 A prop meu",share:"🔗 Compartir",shared:"Enllaç copiat ✓",dist:"Distància",all:"Tot",district:"Tots els districtes",search:"Cerca carrer, barri o lloc…",reset:"↺ Reinicia",
+geo:"📍 A prop meu",share:"🔗 Compartir",shared:"Enllaç copiat ✓",dist:"Distància",all:"Tot",district:"Tots els districtes",search:"Cerca codi postal, carrer, barri, estació…",reset:"↺ Reinicia",
 nearest:"El més proper de cada tipus",list:"Resultats, del més proper al més lluny",go:"Com arribar-hi →",straight:"en línia recta",
 showing:(n,t)=>`Mostrant <b>${n}</b> de <b>${t}</b> punts`,near:(d)=>`a menys de <b>${d}</b> del punt triat`,none:"Cap punt amb aquests filtres. Prova amb més distància o activa més categories.",
 you:"Tu / punt triat",geoErr:"No s'ha pogut obtenir la teva ubicació. Tria un lloc o toca el mapa.",
@@ -139,7 +139,7 @@ short:{water:"💧 Aigua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 R
 filters:"Filtres per categoria",groups:["Essencials","Transport","Equipaments","Barri i família"],heat:"🌡️ Mode calor",heatHint:"Només aigua i refugis frescos a prop teu",stale:"⚠️ Dades antigues en memòria cau. Recarrega la pàgina per veure totes les capes.",favs:"⭐ Preferits",statsT:"Dins del radi triat",missing:"Sense cobertura en aquest radi",nearestIs:"el més proper és a",hours:"Horari (font oficial)",
 footer:`21 capes oficials (essencials, transport —metro, bus, tramvia, FGC, Rodalies, Bicing, taxi—, equipaments, farmàcies i barri). Dades: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona) i Bicing/B:SM (GBFS), CC BY 4.0, consultades el 30-12-2026. La distància és en línia recta; comprova horaris i línies al lloc. Fet per Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">codi i fonts a GitHub</a>. Si un punt ja no existeix o en falta un, digues-ho als issues: així millora per a tothom.`},
 es:{title:"todo lo esencial de Barcelona cerca de ti",sub:"{total} puntos oficiales de Barcelona en un solo mapa. Gratis y sin registro. Toca el mapa o usa tu ubicación.",
-geo:"📍 Cerca de mí",share:"🔗 Compartir",shared:"Enlace copiado ✓",dist:"Distancia",all:"Todo",district:"Todos los distritos",search:"Busca calle, barrio o lugar…",reset:"↺ Reiniciar",
+geo:"📍 Cerca de mí",share:"🔗 Compartir",shared:"Enlace copiado ✓",dist:"Distancia",all:"Todo",district:"Todos los distritos",search:"Busca código postal, calle, barrio, estación…",reset:"↺ Reiniciar",
 nearest:"Lo más cercano de cada tipo",list:"Resultados, del más cercano al más lejano",go:"Cómo llegar →",straight:"en línea recta",
 showing:(n,t)=>`Mostrando <b>${n}</b> de <b>${t}</b> puntos`,near:(d)=>`a menos de <b>${d}</b> del punto elegido`,none:"Ningún punto con estos filtros. Prueba con más distancia o activa más categorías.",
 you:"Tú / punto elegido",geoErr:"No se pudo obtener tu ubicación. Elige un lugar o toca el mapa.",
@@ -148,7 +148,7 @@ short:{water:"💧 Agua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 Re
 filters:"Filtros por categoría",groups:["Esenciales","Transporte","Equipamientos","Barrio y familia"],heat:"🌡️ Modo calor",heatHint:"Solo agua y refugios frescos cerca de ti",stale:"⚠️ Datos antiguos en caché. Recarga la página para ver todas las capas.",favs:"⭐ Favoritos",statsT:"Dentro del radio elegido",missing:"Sin cobertura en este radio",nearestIs:"el más cercano está a",hours:"Horario (fuente oficial)",
 footer:`21 capas oficiales (esenciales, transporte —metro, bus, tranvía, FGC, Rodalies, Bicing, taxi—, equipamientos, farmacias y barrio). Datos: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona) y Bicing/B:SM (GBFS), CC BY 4.0, consultados el 30-12-2026. La distancia es en línea recta; comprueba horarios y líneas en el sitio. Hecho por Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">código y fuentes en GitHub</a>. Si un punto ya no existe o falta uno, dilo en los issues: así mejora para todos.`},
 en:{title:"everything essential in Barcelona near you",sub:"{total} official Barcelona points on one map. Free, no sign-up. Tap the map or use your location.",
-geo:"📍 Near me",share:"🔗 Share",shared:"Link copied ✓",dist:"Distance",all:"All",district:"All districts",search:"Search street, neighbourhood or place…",reset:"↺ Reset",
+geo:"📍 Near me",share:"🔗 Share",shared:"Link copied ✓",dist:"Distance",all:"All",district:"All districts",search:"Search postcode, street, neighbourhood, station…",reset:"↺ Reset",
 nearest:"Nearest of each kind",list:"Results, nearest first",go:"Directions →",straight:"straight-line",
 showing:(n,t)=>`Showing <b>${n}</b> of <b>${t}</b> points`,near:(d)=>`within <b>${d}</b> of the chosen point`,none:"No points match these filters. Try a wider distance or switch more categories on.",
 you:"You / chosen point",geoErr:"Could not get your location. Pick a place or tap the map.",
@@ -161,11 +161,14 @@ const COLORS={water:"#0b7fd4",toilet:"#8b3fa0",wifi:"#0a9455",shelter:"#e06c00",
 const GROUPS=[["water","toilet","wifi","shelter"],["metro","bus","tram","fgc","rodalies","bicing","taxi","bikepark"],["library","civic","market","health","pharmacy","evcharge"],["green","play","dogs"]];
 const KEYS=Object.keys(COLORS);
 const PRESETS=[["Sagrada Família",41.4036,2.1744],["Plaça de Catalunya",41.3874,2.1686],["Park Güell",41.4145,2.1527],["Estació de Sants",41.3790,2.1400],["La Barceloneta",41.3754,2.1901],["Camp Nou",41.3809,2.1228],["Glòries",41.4036,2.1865]];
+const POSTCODES={"08001":[41.379,2.170],"08002":[41.382,2.176],"08003":[41.386,2.183],"08004":[41.371,2.165],"08005":[41.405,2.202],"08006":[41.398,2.155],"08007":[41.388,2.165],"08008":[41.393,2.160],"08009":[41.394,2.175],"08010":[41.394,2.183],"08011":[41.384,2.160],"08012":[41.402,2.157],"08013":[41.404,2.175],"08014":[41.375,2.138],"08015":[41.380,2.150],"08016":[41.430,2.180],"08017":[41.398,2.125],"08018":[41.408,2.190],"08019":[41.420,2.195],"08020":[41.420,2.205],"08021":[41.395,2.140],"08022":[41.390,2.120],"08023":[41.415,2.145],"08024":[41.415,2.160],"08025":[41.408,2.175],"08026":[41.410,2.185],"08027":[41.430,2.190],"08028":[41.385,2.130],"08029":[41.388,2.145],"08030":[41.435,2.195],"08031":[41.430,2.165],"08032":[41.420,2.170],"08033":[41.435,2.175],"08034":[41.385,2.115],"08035":[41.425,2.145],"08036":[41.388,2.155],"08037":[41.405,2.165],"08038":[41.355,2.140],"08039":[41.440,2.155],"08040":[41.340,2.150],"08041":[41.415,2.175],"08042":[41.445,2.185]};
+const DISTRICT_ALIAS={"CiutatVella":"Ciutat Vella","SantMartí":"Sant Martí","SantAndreu":"Sant Andreu","Sarrià-StGervasi":"Sarrià-Sant Gervasi","Sarria-Sant Gervasi":"Sarrià-Sant Gervasi","LesCorts":"Les Corts","NouBarris":"Nou Barris","Gracia":"Gràcia"};
+const canonDistrict=d=>DISTRICT_ALIAS[d]||d||"";
 const DISTS=[300,500,1000,2000,0];
 const params=new URLSearchParams(location.search);
 let lang=I18N[params.get("lang")]?params.get("lang"):(navigator.language||"ca").slice(0,2);
 if(!I18N[lang])lang="ca";
-let origin=[41.4036,2.1744],active=new Set(GROUPS[0]),maxD=1000,district="",query="",favOnly=false,heatOn=false,prevActive=null;
+let origin=[41.4036,2.1744],active=new Set(GROUPS[0]),maxD=1000,district="",query="",queryResolved=false,favOnly=false,heatOn=false,prevActive=null;
 let favs=new Set(JSON.parse(localStorage.getItem("bcnsos-favs")||"[]"));
 const favKey=p=>p.type+"|"+p.name+"|"+p.lat+"|"+p.lon;
 if(params.get("lat")&&params.get("lon")){const la=+params.get("lat"),lo=+params.get("lon");if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180)origin=[la,lo]}
@@ -182,16 +185,16 @@ function fmtNum(n){n=Number(n);if(!isFinite(n))n=0;return String(Math.round(n)).
 const COUNTS={};PLACES.forEach(p=>{if(KEYS.includes(p.type)&&isFinite(p.lat)&&isFinite(p.lon))COUNTS[p.type]=(COUNTS[p.type]||0)+1});
 const TOTAL=Object.values(COUNTS).reduce((a,b)=>a+b,0);
 const STALE=window.DATA_VERSION!==6||KEYS.some(k=>!COUNTS[k]);
-if(STALE&&!sessionStorage.getItem("bcnsos-reloaded-v6")){sessionStorage.setItem("bcnsos-reloaded-v6","1");
- const u=new URL(location.href);u.searchParams.set("v","6");location.replace(u)}
+if(STALE&&!sessionStorage.getItem("bcnsos-reloaded-v7")){sessionStorage.setItem("bcnsos-reloaded-v7","1");
+ const u=new URL(location.href);u.searchParams.set("v","7");location.replace(u)}
 function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function syncURL(){const p=new URLSearchParams({lang,lat:origin[0].toFixed(5),lon:origin[1].toFixed(5),cats:[...active].join(","),d:maxD});
 history.replaceState(null,"","?"+p)}
 function filtered(){
- const q=norm(query.trim());
- return PLACES.filter(p=>isFinite(p.lat)&&isFinite(p.lon)&&(!favOnly||favs.has(favKey(p)))&&active.has(p.type)&&(!district||p.district===district)
-  &&(!q||norm(p.name+" "+p.address+" "+p.neighbourhood+" "+p.district+" "+(p.lines||"")).includes(q)))
+ const q=queryResolved?"":norm(query.trim());
+ return PLACES.filter(p=>isFinite(p.lat)&&isFinite(p.lon)&&(!favOnly||favs.has(favKey(p)))&&active.has(p.type)&&(!district||canonDistrict(p.district)===district)
+  &&(!q||norm(p.name+" "+p.address+" "+p.neighbourhood+" "+canonDistrict(p.district)+" "+(p.lines||"")).includes(q)))
   .map(p=>({...p,d:distM(origin,[p.lat,p.lon])}))
   .filter(p=>!maxD||p.d<=maxD).sort((a,b)=>a.d-b.d);
 }
@@ -207,7 +210,7 @@ function render(){
    .addTo(layer).bindPopup(popup(p));markers[p.lat+","+p.lon]=m});
  $("status").innerHTML=t().showing(fmtNum(Math.min(near.length,300)),fmtNum(near.length))
    +(maxD?" · "+t().near(fmt(maxD)):"");
- const cnt={};near.forEach(p=>cnt[p.type]=(cnt[p.type]||0)+1);
+ const cnt={};PLACES.forEach(p=>{if(active.has(p.type)&&isFinite(p.lat)&&isFinite(p.lon)&&(!maxD||distM(origin,[p.lat,p.lon])<=maxD))cnt[p.type]=(cnt[p.type]||0)+1});
  const miss=KEYS.filter(k=>active.has(k)&&!cnt[k]).map(k=>{
    let bd=1e12;PLACES.forEach(p=>{if(p.type===k)bd=Math.min(bd,distM(origin,[p.lat,p.lon]))});
    return `${t().short[k]}: ${t().nearestIs} <b>${fmt(bd)}</b>`});
@@ -260,20 +263,41 @@ function buildControls(){
   seg.appendChild(b)});
  const ds=$("district");const cur=district;
  ds.innerHTML=`<option value="">${t().district}</option>`+
-  [...new Set(PLACES.map(p=>p.district))].sort().map(d=>`<option ${d===cur?"selected":""}>${esc(d)}</option>`).join("");
+  [...new Set(PLACES.map(p=>canonDistrict(p.district)).filter(Boolean))].sort((a,b)=>a.localeCompare(b)).map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join("");
+ ds.value=cur;
  const pr=$("preset");
  pr.innerHTML=PRESETS.map(([n,la,lo])=>`<option value="${la},${lo}">${n}</option>`).join("");
 }
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;buildControls();render()});
 $("preset").onchange=e=>{origin=e.target.value.split(",").map(Number);map.setView(origin,15);render()};
 $("district").onchange=e=>{district=e.target.value;render()};
-let qt;$("q").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{query=e.target.value;render()},180)};
+function resolveQuery(raw){
+ const q=norm(raw.trim());queryResolved=false;
+ if(!q)return;
+ const cp=raw.trim().match(/^0?8\d{3}$/)?raw.trim().padStart(5,"0"):null;
+ if(cp&&POSTCODES[cp]){origin=[...POSTCODES[cp]];queryResolved=true;map.setView(origin,15);return}
+ if(q.length<3)return;
+ const toks=q.split(/\s+/);
+ const matches=PLACES.filter(p=>isFinite(p.lat)&&isFinite(p.lon)&&toks.every(tok=>norm(p.name+" "+p.address+" "+p.neighbourhood+" "+canonDistrict(p.district)+" "+(p.lines||"")).includes(tok)));
+ if(!matches.length)return;
+ // strong name match (station/stop/place): centre on it and switch its category on
+ const strong=matches.filter(p=>norm(p.name).includes(q));
+ if(strong.length&&strong.length<=12){
+   origin=[strong.reduce((a,p)=>a+p.lat,0)/strong.length,strong.reduce((a,p)=>a+p.lon,0)/strong.length];
+   strong.forEach(p=>{if(["metro","bus","tram","fgc","rodalies"].includes(p.type)||strong.length<=3)active.add(p.type)});
+ }else{
+   const pool=matches.slice(0,600);
+   origin=[pool.reduce((a,p)=>a+p.lat,0)/pool.length,pool.reduce((a,p)=>a+p.lon,0)/pool.length];
+ }
+ queryResolved=true;map.setView(origin,15);
+}
+let qt;$("q").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{query=e.target.value;resolveQuery(query);buildControls();render()},350)};
 $("heat").onclick=()=>{
  if(!heatOn){prevActive=new Set(active);active=new Set(["shelter","water"]);heatOn=true}
  else{active=(prevActive&&prevActive.size)?new Set(prevActive):new Set(GROUPS[0]);prevActive=null;heatOn=false}
  buildControls();render()};
 $("favonly").onclick=()=>{favOnly=!favOnly;$("favonly").setAttribute("aria-pressed",favOnly);render()};
-$("reset").onclick=()=>{heatOn=false;prevActive=null;active=new Set(GROUPS[0]);favOnly=false;$("favonly").setAttribute("aria-pressed","false");maxD=1000;district="";query="";$("q").value="";buildControls();render()};
+$("reset").onclick=()=>{heatOn=false;prevActive=null;active=new Set(GROUPS[0]);favOnly=false;$("favonly").setAttribute("aria-pressed","false");maxD=1000;district="";query="";queryResolved=false;$("q").value="";buildControls();render()};
 $("geo").onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(
  pos=>{origin=[pos.coords.latitude,pos.coords.longitude];map.setView(origin,16);render()},
  ()=>alert(t().geoErr),{enableHighAccuracy:true,timeout:10000}):alert(t().geoErr);
@@ -285,5 +309,5 @@ map.on("click",e=>{origin=[e.latlng.lat,e.latlng.lng];render()});
 buildControls();render();
 if("serviceWorker" in navigator){let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!swReloaded&&STALE){swReloaded=true;location.reload()}});
- navigator.serviceWorker.register("sw.js?v=6",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{})}
+ navigator.serviceWorker.register("sw.js?v=7",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{})}
 </script></body></html>
