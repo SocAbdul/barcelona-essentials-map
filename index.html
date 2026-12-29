@@ -30,17 +30,22 @@ button,select,input{font:inherit;font-size:15px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
 select,input[type=search]{padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 input[type=search]{flex:1 1 200px;min-width:0}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700;color:var(--muted);transition:all .15s}
-.chip .dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
-.chip .n{font-weight:600;font-size:13px;opacity:.75}
-.chip[aria-pressed="true"]{color:#fff}
-.chip[data-k=water][aria-pressed="true"]{background:var(--water);border-color:var(--water)}
-.chip[data-k=toilet][aria-pressed="true"]{background:var(--toilet);border-color:var(--toilet)}
-.chip[data-k=wifi][aria-pressed="true"]{background:var(--wifi);border-color:var(--wifi)}
-.chip[data-k=shelter][aria-pressed="true"]{background:var(--shelter);border-color:var(--shelter)}
-.chip[data-k=water]{color:var(--water)}.chip[data-k=toilet]{color:var(--toilet)}
-.chip[data-k=wifi]{color:var(--wifi)}.chip[data-k=shelter]{color:var(--shelter)}
-.chip[aria-pressed="false"]{opacity:.45}
+#filters{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:700px){#filters{grid-template-columns:repeat(4,1fr)}}
+.chip{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:9px 10px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:800;font-size:15px;line-height:1.15;text-align:center;transition:all .15s}
+.chip .n{font-weight:700;font-size:13px;opacity:.85;white-space:nowrap}
+.chip[data-k=water]{color:var(--water);border-color:var(--water)}
+.chip[data-k=toilet]{color:var(--toilet);border-color:var(--toilet)}
+.chip[data-k=wifi]{color:var(--wifi);border-color:var(--wifi)}
+.chip[data-k=shelter]{color:var(--shelter);border-color:var(--shelter)}
+.chip[data-k=water][aria-pressed="true"]{background:var(--water)}
+.chip[data-k=toilet][aria-pressed="true"]{background:var(--toilet)}
+.chip[data-k=wifi][aria-pressed="true"]{background:var(--wifi)}
+.chip[data-k=shelter][aria-pressed="true"]{background:var(--shelter)}
+/* Texto blanco sobre el color: especificidad mayor que las reglas de color por categoría */
+.chip[data-k][aria-pressed="true"]{color:#fff}
+.chip[data-k][aria-pressed="true"] .n{color:#fff;opacity:.92}
+.chip[aria-pressed="false"]{background:#fff;opacity:.55;border-style:dashed}
 .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;flex-wrap:wrap}
 .seg button{border:0;background:transparent;padding:7px 12px;border-radius:999px;font-weight:700;color:var(--muted);cursor:pointer;font-size:14px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -122,6 +127,7 @@ nearest:"El més proper de cada tipus",list:"Resultats, del més proper al més 
 showing:(n,t)=>`Mostrant <b>${n}</b> de <b>${t}</b> punts`,near:(d)=>`a menys de <b>${d}</b> del punt triat`,none:"Cap punt amb aquests filtres. Prova amb més distància o activa més categories.",
 you:"Tu / punt triat",geoErr:"No s'ha pogut obtenir la teva ubicació. Tria un lloc o toca el mapa.",
 cats:{water:"💧 Aigua potable",toilet:"🚻 Lavabo públic",wifi:"📶 Wifi gratuït",shelter:"🌳 Refugi climàtic"},
+short:{water:"💧 Aigua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 Refugis"},
 footer:`Dades: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, consultades el 29-12-2026. La distància és en línia recta; comprova els horaris al lloc. Fet per Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">codi i fonts a GitHub</a>. Si un punt ja no existeix o en falta un, digues-ho als issues: així millora per a tothom.`},
 es:{title:"agua, baño, wifi y refugio cerca de ti",sub:"3.113 puntos oficiales del Ajuntament de Barcelona en un solo mapa. Gratis y sin registro. Toca el mapa o usa tu ubicación.",
 geo:"📍 Cerca de mí",share:"🔗 Compartir",shared:"Enlace copiado ✓",dist:"Distancia",all:"Todo",district:"Todos los distritos",search:"Busca calle, barrio o lugar…",reset:"↺ Reiniciar",
@@ -129,6 +135,7 @@ nearest:"Lo más cercano de cada tipo",list:"Resultados, del más cercano al má
 showing:(n,t)=>`Mostrando <b>${n}</b> de <b>${t}</b> puntos`,near:(d)=>`a menos de <b>${d}</b> del punto elegido`,none:"Ningún punto con estos filtros. Prueba con más distancia o activa más categorías.",
 you:"Tú / punto elegido",geoErr:"No se pudo obtener tu ubicación. Elige un lugar o toca el mapa.",
 cats:{water:"💧 Agua potable",toilet:"🚻 Lavabo público",wifi:"📶 Wifi gratuito",shelter:"🌳 Refugio climático"},
+short:{water:"💧 Agua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 Refugios"},
 footer:`Datos: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, consultados el 29-12-2026. La distancia es en línea recta; comprueba horarios en el sitio. Hecho por Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">código y fuentes en GitHub</a>. Si un punto ya no existe o falta uno, dilo en los issues: así mejora para todos.`},
 en:{title:"water, toilet, wifi and shelter near you",sub:"3,113 official City of Barcelona points on one map. Free, no sign-up. Tap the map or use your location.",
 geo:"📍 Near me",share:"🔗 Share",shared:"Link copied ✓",dist:"Distance",all:"All",district:"All districts",search:"Search street, neighbourhood or place…",reset:"↺ Reset",
@@ -136,6 +143,7 @@ nearest:"Nearest of each kind",list:"Results, nearest first",go:"Directions →"
 showing:(n,t)=>`Showing <b>${n}</b> of <b>${t}</b> points`,near:(d)=>`within <b>${d}</b> of the chosen point`,none:"No points match these filters. Try a wider distance or switch more categories on.",
 you:"You / chosen point",geoErr:"Could not get your location. Pick a place or tap the map.",
 cats:{water:"💧 Drinking water",toilet:"🚻 Public toilet",wifi:"📶 Free wifi",shelter:"🌳 Climate shelter"},
+short:{water:"💧 Water",toilet:"🚻 Toilets",wifi:"📶 Wifi",shelter:"🌳 Shelters"},
 footer:`Data: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, accessed 2026-12-29. Distances are straight-line; check opening hours on site. Made by Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">code and sources on GitHub</a>. If a point no longer exists or one is missing, say so in the issues: that is how it improves for everyone.`}
 };
 const COLORS={water:"#0b7fd4",toilet:"#8b3fa0",wifi:"#0a9455",shelter:"#e06c00"};
@@ -207,7 +215,7 @@ function buildControls(){
  const f=$("filters");f.innerHTML="";
  KEYS.forEach(k=>{const b=document.createElement("button");b.className="chip";b.dataset.k=k;
   b.setAttribute("aria-pressed",active.has(k));
-  b.innerHTML=`<span class="dot"></span>${t().cats[k]} <span class="n">${SUMMARY.counts[k].toLocaleString(lang)}</span>`;
+  b.innerHTML=`${t().short[k]} <span class="n">· ${SUMMARY.counts[k].toLocaleString(lang)}</span>`;
   b.onclick=()=>{active.has(k)?active.delete(k):active.add(k);b.setAttribute("aria-pressed",active.has(k));render()};
   f.appendChild(b)});
  const seg=$("distseg");seg.innerHTML="";
