@@ -167,7 +167,7 @@ if(!I18N[lang])lang="ca";
 let origin=[41.4036,2.1744],active=new Set(GROUPS[0]),maxD=1000,district="",query="",favOnly=false,heatOn=false,prevActive=null;
 let favs=new Set(JSON.parse(localStorage.getItem("bcnsos-favs")||"[]"));
 const favKey=p=>p.type+"|"+p.name+"|"+p.lat+"|"+p.lon;
-if(params.get("lat")&&params.get("lon"))origin=[+params.get("lat"),+params.get("lon")];
+if(params.get("lat")&&params.get("lon")){const la=+params.get("lat"),lo=+params.get("lon");if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180)origin=[la,lo]}
 if(params.get("cats"))active=new Set(params.get("cats").split(",").filter(k=>KEYS.includes(k)));
 if(params.get("d")!==null&&DISTS.includes(+params.get("d")))maxD=+params.get("d");
 const $=id=>document.getElementById(id);
@@ -176,15 +176,17 @@ const map=L.map("map",{scrollWheelZoom:true}).setView(origin,15);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:19}).addTo(map);
 let layer=L.layerGroup().addTo(map),me=null,ring=null,markers={};
 function distM(a,b){const R=6371000,p=Math.PI/180;const h=Math.sin((b[0]-a[0])*p/2)**2+Math.cos(a[0]*p)*Math.cos(b[0]*p)*Math.sin((b[1]-a[1])*p/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
-function fmt(m){return m<1000?Math.round(m)+" m":(m/1000).toFixed(1).replace(".",lang==="en"?".":",")+" km"}
-function fmtNum(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,lang==="en"?",":".")}
+function fmt(m){m=Number(m);if(!isFinite(m)||m<0)return"—";return m<1000?Math.round(m)+" m":(m/1000).toFixed(1).replace(".",lang==="en"?".":",")+" km"}
+function fmtNum(n){n=Number(n);if(!isFinite(n))n=0;return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,lang==="en"?",":".")}
+const COUNTS={};PLACES.forEach(p=>{if(KEYS.includes(p.type)&&isFinite(p.lat)&&isFinite(p.lon))COUNTS[p.type]=(COUNTS[p.type]||0)+1});
+const TOTAL=Object.values(COUNTS).reduce((a,b)=>a+b,0);
 function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function syncURL(){const p=new URLSearchParams({lang,lat:origin[0].toFixed(5),lon:origin[1].toFixed(5),cats:[...active].join(","),d:maxD});
 history.replaceState(null,"","?"+p)}
 function filtered(){
  const q=norm(query.trim());
- return PLACES.filter(p=>(!favOnly||favs.has(favKey(p)))&&active.has(p.type)&&(!district||p.district===district)
+ return PLACES.filter(p=>isFinite(p.lat)&&isFinite(p.lon)&&(!favOnly||favs.has(favKey(p)))&&active.has(p.type)&&(!district||p.district===district)
   &&(!q||norm(p.name+" "+p.address+" "+p.neighbourhood+" "+p.district+" "+(p.lines||"")).includes(q)))
   .map(p=>({...p,d:distM(origin,[p.lat,p.lon])}))
   .filter(p=>!maxD||p.d<=maxD).sort((a,b)=>a.d-b.d);
@@ -229,7 +231,7 @@ function render(){
 }
 function buildControls(){
  document.documentElement.lang=lang;
- $("t-title").textContent="— "+t().title;$("t-sub").textContent=t().sub.replace("{total}",fmtNum(SUMMARY.total_places));
+ $("t-title").textContent="— "+t().title;$("t-sub").textContent=t().sub.replace("{total}",fmtNum(TOTAL));
  $("t-filters").textContent=t().filters;$("heat").textContent=t().heat+(heatOn?" ✓":"");$("heat").setAttribute("aria-pressed",heatOn);$("heat-hint").textContent=t().heatHint;$("favonly").textContent=t().favs+" ("+favs.size+")";
  $("geo").textContent=t().geo;$("share").textContent=t().share;
  $("t-dist").textContent=t().dist;$("q").placeholder=t().search;$("reset").textContent=t().reset;
@@ -242,7 +244,7 @@ function buildControls(){
   g.forEach(k=>{const b=document.createElement("button");b.className="chip";b.dataset.k=k;
    b.style.setProperty("--c",COLORS[k]);
    b.setAttribute("aria-pressed",active.has(k));
-   b.innerHTML=`${t().short[k]} <span class="n">· ${fmtNum(SUMMARY.counts[k])}</span>`;
+   b.innerHTML=`${t().short[k]} <span class="n">· ${fmtNum(COUNTS[k]||0)}</span>`;
    b.onclick=()=>{if(heatOn){heatOn=false;prevActive=null;$("heat").textContent=t().heat;$("heat").setAttribute("aria-pressed","false")}active.has(k)?active.delete(k):active.add(k);b.setAttribute("aria-pressed",active.has(k));render()};
    grid.appendChild(b)});
   wrap.appendChild(grid);f.appendChild(wrap)});
