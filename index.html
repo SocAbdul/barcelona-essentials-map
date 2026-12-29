@@ -6,7 +6,7 @@
 <meta property="og:title" content="BCN SOS — Barcelona Essentials Map">
 <meta property="og:description" content="12.369 punts oficials en un sol mapa: tot l'essencial de Barcelona a prop teu.">
 <meta property="og:image" content="https://socabdul.github.io/barcelona-essentials-map/assets/cover.png">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json?v=6">
 <meta name="theme-color" content="#0b5cad">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🆘</text></svg>">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -94,6 +94,7 @@ footer a{color:var(--accent);font-weight:700}
 </nav>
 </header>
 
+<p id="stale" role="alert" hidden style="background:#fff3cd;border:1px solid #e6a817;border-radius:12px;padding:12px 14px;font-weight:700"></p>
 <section class="panel" aria-label="Filtres">
 <div class="row">
 <button class="btn primary" id="geo"></button>
@@ -125,7 +126,7 @@ footer a{color:var(--accent);font-weight:700}
 <footer id="t-footer"></footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data/places.js"></script>
+<script src="data/places.js?v=6"></script>
 <script>
 const I18N={
 ca:{title:"tot l'essencial de Barcelona a prop teu",sub:"{total} punts oficials de Barcelona en un sol mapa. Gratuït i sense registre. Toca el mapa o usa la teva ubicació.",
@@ -135,7 +136,7 @@ showing:(n,t)=>`Mostrant <b>${n}</b> de <b>${t}</b> punts`,near:(d)=>`a menys de
 you:"Tu / punt triat",geoErr:"No s'ha pogut obtenir la teva ubicació. Tria un lloc o toca el mapa.",
 cats:{water:"💧 Aigua potable",toilet:"🚻 Lavabo públic",wifi:"📶 Wifi gratuït",shelter:"🌳 Refugi climàtic",library:"📚 Biblioteca",civic:"🏛️ Centre cívic",market:"🧺 Mercat municipal",health:"🏥 CAP / urgències",green:"♻️ Punt verd",play:"🛝 Àrea de jocs infantils",dogs:"🐕 Àrea de gossos",metro:"🚇 Estació de metro",bus:"🚌 Parada de bus",tram:"🚊 Parada de tramvia",fgc:"🚆 Estació FGC",rodalies:"🚆 Estació Rodalies",bicing:"🚲 Estació Bicing",taxi:"🚕 Parada de taxi",bikepark:"🅿️ Aparcament de bicicletes",pharmacy:"💊 Farmàcia",evcharge:"🔌 Recàrrega elèctrica"},
 short:{water:"💧 Aigua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 Refugis",library:"📚 Biblioteques",civic:"🏛️ Centres cívics",market:"🧺 Mercats",health:"🏥 CAP / salut",green:"♻️ Punts verds",play:"🛝 Jocs infantils",dogs:"🐕 Àrees de gossos",metro:"🚇 Metro",bus:"🚌 Bus",tram:"🚊 Tramvia",fgc:"🚆 FGC",rodalies:"🚆 Rodalies",bicing:"🚲 Bicing",taxi:"🚕 Taxi",bikepark:"🅿️ Aparca-bicis",pharmacy:"💊 Farmàcies",evcharge:"🔌 Recàrrega EV"},
-filters:"Filtres per categoria",groups:["Essencials","Transport","Equipaments","Barri i família"],heat:"🌡️ Mode calor",heatHint:"Només aigua i refugis frescos a prop teu",favs:"⭐ Preferits",statsT:"Dins del radi triat",missing:"Sense cobertura en aquest radi",nearestIs:"el més proper és a",hours:"Horari (font oficial)",
+filters:"Filtres per categoria",groups:["Essencials","Transport","Equipaments","Barri i família"],heat:"🌡️ Mode calor",heatHint:"Només aigua i refugis frescos a prop teu",stale:"⚠️ Dades antigues en memòria cau. Recarrega la pàgina per veure totes les capes.",favs:"⭐ Preferits",statsT:"Dins del radi triat",missing:"Sense cobertura en aquest radi",nearestIs:"el més proper és a",hours:"Horari (font oficial)",
 footer:`21 capes oficials (essencials, transport —metro, bus, tramvia, FGC, Rodalies, Bicing, taxi—, equipaments, farmàcies i barri). Dades: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona) i Bicing/B:SM (GBFS), CC BY 4.0, consultades el 30-12-2026. La distància és en línia recta; comprova horaris i línies al lloc. Fet per Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">codi i fonts a GitHub</a>. Si un punt ja no existeix o en falta un, digues-ho als issues: així millora per a tothom.`},
 es:{title:"todo lo esencial de Barcelona cerca de ti",sub:"{total} puntos oficiales de Barcelona en un solo mapa. Gratis y sin registro. Toca el mapa o usa tu ubicación.",
 geo:"📍 Cerca de mí",share:"🔗 Compartir",shared:"Enlace copiado ✓",dist:"Distancia",all:"Todo",district:"Todos los distritos",search:"Busca calle, barrio o lugar…",reset:"↺ Reiniciar",
@@ -144,7 +145,7 @@ showing:(n,t)=>`Mostrando <b>${n}</b> de <b>${t}</b> puntos`,near:(d)=>`a menos 
 you:"Tú / punto elegido",geoErr:"No se pudo obtener tu ubicación. Elige un lugar o toca el mapa.",
 cats:{water:"💧 Agua potable",toilet:"🚻 Lavabo público",wifi:"📶 Wifi gratuito",shelter:"🌳 Refugio climático",library:"📚 Biblioteca",civic:"🏛️ Centro cívico",market:"🧺 Mercado municipal",health:"🏥 CAP / urgencias",green:"♻️ Punto verde",play:"🛝 Área de juegos infantiles",dogs:"🐕 Área de perros",metro:"🚇 Estación de metro",bus:"🚌 Parada de bus",tram:"🚊 Parada de tranvía",fgc:"🚆 Estación FGC",rodalies:"🚆 Estación Rodalies",bicing:"🚲 Estación Bicing",taxi:"🚕 Parada de taxi",bikepark:"🅿️ Aparcamiento de bicis",pharmacy:"💊 Farmacia",evcharge:"🔌 Recarga eléctrica"},
 short:{water:"💧 Agua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 Refugios",library:"📚 Bibliotecas",civic:"🏛️ Centros cívicos",market:"🧺 Mercados",health:"🏥 CAP / salud",green:"♻️ Puntos verdes",play:"🛝 Juegos infantiles",dogs:"🐕 Áreas de perros",metro:"🚇 Metro",bus:"🚌 Bus",tram:"🚊 Tranvía",fgc:"🚆 FGC",rodalies:"🚆 Rodalies",bicing:"🚲 Bicing",taxi:"🚕 Taxi",bikepark:"🅿️ Aparca-bicis",pharmacy:"💊 Farmacias",evcharge:"🔌 Recarga EV"},
-filters:"Filtros por categoría",groups:["Esenciales","Transporte","Equipamientos","Barrio y familia"],heat:"🌡️ Modo calor",heatHint:"Solo agua y refugios frescos cerca de ti",favs:"⭐ Favoritos",statsT:"Dentro del radio elegido",missing:"Sin cobertura en este radio",nearestIs:"el más cercano está a",hours:"Horario (fuente oficial)",
+filters:"Filtros por categoría",groups:["Esenciales","Transporte","Equipamientos","Barrio y familia"],heat:"🌡️ Modo calor",heatHint:"Solo agua y refugios frescos cerca de ti",stale:"⚠️ Datos antiguos en caché. Recarga la página para ver todas las capas.",favs:"⭐ Favoritos",statsT:"Dentro del radio elegido",missing:"Sin cobertura en este radio",nearestIs:"el más cercano está a",hours:"Horario (fuente oficial)",
 footer:`21 capas oficiales (esenciales, transporte —metro, bus, tranvía, FGC, Rodalies, Bicing, taxi—, equipamientos, farmacias y barrio). Datos: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona) y Bicing/B:SM (GBFS), CC BY 4.0, consultados el 30-12-2026. La distancia es en línea recta; comprueba horarios y líneas en el sitio. Hecho por Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">código y fuentes en GitHub</a>. Si un punto ya no existe o falta uno, dilo en los issues: así mejora para todos.`},
 en:{title:"everything essential in Barcelona near you",sub:"{total} official Barcelona points on one map. Free, no sign-up. Tap the map or use your location.",
 geo:"📍 Near me",share:"🔗 Share",shared:"Link copied ✓",dist:"Distance",all:"All",district:"All districts",search:"Search street, neighbourhood or place…",reset:"↺ Reset",
@@ -153,7 +154,7 @@ showing:(n,t)=>`Showing <b>${n}</b> of <b>${t}</b> points`,near:(d)=>`within <b>
 you:"You / chosen point",geoErr:"Could not get your location. Pick a place or tap the map.",
 cats:{water:"💧 Drinking water",toilet:"🚻 Public toilet",wifi:"📶 Free wifi",shelter:"🌳 Climate shelter",library:"📚 Library",civic:"🏛️ Civic centre",market:"🧺 Municipal market",health:"🏥 Primary care / urgent care",green:"♻️ Green point",play:"🛝 Children's play area",dogs:"🐕 Dog area",metro:"🚇 Metro station",bus:"🚌 Bus stop",tram:"🚊 Tram stop",fgc:"🚆 FGC station",rodalies:"🚆 Rodalies station",bicing:"🚲 Bicing station",taxi:"🚕 Taxi rank",bikepark:"🅿️ Bike parking",pharmacy:"💊 Pharmacy",evcharge:"🔌 EV charging"},
 short:{water:"💧 Water",toilet:"🚻 Toilets",wifi:"📶 Wifi",shelter:"🌳 Shelters",library:"📚 Libraries",civic:"🏛️ Civic centres",market:"🧺 Markets",health:"🏥 Health / CAP",green:"♻️ Green points",play:"🛝 Play areas",dogs:"🐕 Dog areas",metro:"🚇 Metro",bus:"🚌 Bus",tram:"🚊 Tram",fgc:"🚆 FGC",rodalies:"🚆 Rodalies",bicing:"🚲 Bicing",taxi:"🚕 Taxi",bikepark:"🅿️ Bike parking",pharmacy:"💊 Pharmacies",evcharge:"🔌 EV charging"},
-filters:"Category filters",groups:["Essentials","Transport","Facilities","Neighbourhood & family"],heat:"🌡️ Heat mode",heatHint:"Only water and cool shelters near you",favs:"⭐ Favourites",statsT:"Within the chosen radius",missing:"No coverage in this radius",nearestIs:"nearest is",hours:"Opening hours (official source)",
+filters:"Category filters",groups:["Essentials","Transport","Facilities","Neighbourhood & family"],heat:"🌡️ Heat mode",heatHint:"Only water and cool shelters near you",stale:"⚠️ Stale cached data. Reload the page to see every layer.",favs:"⭐ Favourites",statsT:"Within the chosen radius",missing:"No coverage in this radius",nearestIs:"nearest is",hours:"Opening hours (official source)",
 footer:`21 official layers (essentials, transport —metro, bus, tram, FGC, Rodalies, Bicing, taxi—, facilities, pharmacies and neighbourhood). Data: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona) and Bicing/B:SM (GBFS), CC BY 4.0, accessed 2026-12-30. Distances are straight-line; check timetables and lines on site. Made by Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">code and sources on GitHub</a>. If a point no longer exists or one is missing, say so in the issues: that is how it improves for everyone.`}
 };
 const COLORS={water:"#0b7fd4",toilet:"#8b3fa0",wifi:"#0a9455",shelter:"#e06c00",metro:"#d90429",bus:"#1565c0",tram:"#00838f",fgc:"#6a1b9a",rodalies:"#ef6c00",bicing:"#c2185b",taxi:"#f9a825",bikepark:"#4e7a3a",library:"#5e60ce",civic:"#00695c",market:"#8d6e00",health:"#c62828",pharmacy:"#2e7d32",evcharge:"#283593",green:"#558b2f",play:"#ad1457",dogs:"#6d4c41"};
@@ -180,6 +181,9 @@ function fmt(m){m=Number(m);if(!isFinite(m)||m<0)return"—";return m<1000?Math.
 function fmtNum(n){n=Number(n);if(!isFinite(n))n=0;return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,lang==="en"?",":".")}
 const COUNTS={};PLACES.forEach(p=>{if(KEYS.includes(p.type)&&isFinite(p.lat)&&isFinite(p.lon))COUNTS[p.type]=(COUNTS[p.type]||0)+1});
 const TOTAL=Object.values(COUNTS).reduce((a,b)=>a+b,0);
+const STALE=window.DATA_VERSION!==6||KEYS.some(k=>!COUNTS[k]);
+if(STALE&&!sessionStorage.getItem("bcnsos-reloaded-v6")){sessionStorage.setItem("bcnsos-reloaded-v6","1");
+ const u=new URL(location.href);u.searchParams.set("v","6");location.replace(u)}
 function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function syncURL(){const p=new URLSearchParams({lang,lat:origin[0].toFixed(5),lon:origin[1].toFixed(5),cats:[...active].join(","),d:maxD});
@@ -232,7 +236,7 @@ function render(){
 function buildControls(){
  document.documentElement.lang=lang;
  $("t-title").textContent="— "+t().title;$("t-sub").textContent=t().sub.replace("{total}",fmtNum(TOTAL));
- $("t-filters").textContent=t().filters;$("heat").textContent=t().heat+(heatOn?" ✓":"");$("heat").setAttribute("aria-pressed",heatOn);$("heat-hint").textContent=t().heatHint;$("favonly").textContent=t().favs+" ("+favs.size+")";
+ $("stale").hidden=!STALE;$("stale").textContent=t().stale;$("t-filters").textContent=t().filters;$("heat").textContent=t().heat+(heatOn?" ✓":"");$("heat").setAttribute("aria-pressed",heatOn);$("heat-hint").textContent=t().heatHint;$("favonly").textContent=t().favs+" ("+favs.size+")";
  $("geo").textContent=t().geo;$("share").textContent=t().share;
  $("t-dist").textContent=t().dist;$("q").placeholder=t().search;$("reset").textContent=t().reset;
  $("t-nearest").textContent=t().nearest;$("t-list").textContent=t().list;
@@ -244,7 +248,7 @@ function buildControls(){
   g.forEach(k=>{const b=document.createElement("button");b.className="chip";b.dataset.k=k;
    b.style.setProperty("--c",COLORS[k]);
    b.setAttribute("aria-pressed",active.has(k));
-   b.innerHTML=`${t().short[k]} <span class="n">· ${fmtNum(COUNTS[k]||0)}</span>`;
+   b.innerHTML=`${t().short[k]} <span class="n">· ${COUNTS[k]?fmtNum(COUNTS[k]):"—"}</span>`;
    b.onclick=()=>{if(heatOn){heatOn=false;prevActive=null;$("heat").textContent=t().heat;$("heat").setAttribute("aria-pressed","false")}active.has(k)?active.delete(k):active.add(k);b.setAttribute("aria-pressed",active.has(k));render()};
    grid.appendChild(b)});
   wrap.appendChild(grid);f.appendChild(wrap)});
@@ -279,5 +283,7 @@ $("share").onclick=async()=>{syncURL();const url=location.href;
   setTimeout(()=>$("share").textContent=t().share,2200)}};
 map.on("click",e=>{origin=[e.latlng.lat,e.latlng.lng];render()});
 buildControls();render();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator){let swReloaded=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!swReloaded&&STALE){swReloaded=true;location.reload()}});
+ navigator.serviceWorker.register("sw.js?v=6",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{})}
 </script></body></html>

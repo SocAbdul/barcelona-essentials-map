@@ -265,7 +265,8 @@ def main():
     (ROOT / "data" / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     (ROOT / "data" / "places.js").write_text(
         "window.PLACES=" + json.dumps(places, ensure_ascii=False) + ";\n"
-        "window.SUMMARY=" + json.dumps(summary, ensure_ascii=False) + ";\n", encoding="utf-8")
+        "window.SUMMARY=" + json.dumps(summary, ensure_ascii=False) + ";\n"
+        "window.DATA_VERSION=6;\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
