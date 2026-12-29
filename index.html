@@ -276,7 +276,6 @@ $("share").onclick=async()=>{syncURL();const url=location.href;
  else{await navigator.clipboard.writeText(url);$("share").textContent=t().shared;
   setTimeout(()=>$("share").textContent=t().share,2200)}};
 map.on("click",e=>{origin=[e.latlng.lat,e.latlng.lng];render()});
-if(innerWidth<700)$("morefilters").open=false;
 buildControls();render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
