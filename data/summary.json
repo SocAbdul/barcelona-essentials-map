@@ -1,0 +1,101 @@
+{
+  "accessed": "2026-12-29",
+  "counts": {
+    "shelter": 568,
+    "toilet": 165,
+    "water": 1760,
+    "wifi": 620
+  },
+  "raw_records": {
+    "water": 1760,
+    "toilet": 165,
+    "wifi": 1040,
+    "shelter": 568
+  },
+  "total_places": 3113,
+  "by_district": {
+    "Ciutat Vella": {
+      "shelter": 54,
+      "toilet": 38,
+      "water": 116,
+      "wifi": 62
+    },
+    "Eixample": {
+      "shelter": 98,
+      "toilet": 18,
+      "water": 208,
+      "wifi": 188
+    },
+    "Gràcia": {
+      "shelter": 36,
+      "toilet": 11,
+      "water": 109,
+      "wifi": 41
+    },
+    "Horta-Guinardó": {
+      "shelter": 50,
+      "toilet": 18,
+      "water": 196,
+      "wifi": 41
+    },
+    "Les Corts": {
+      "shelter": 28,
+      "toilet": 5,
+      "water": 86,
+      "wifi": 27
+    },
+    "Nou Barris": {
+      "shelter": 58,
+      "toilet": 15,
+      "water": 211,
+      "wifi": 29
+    },
+    "Sant Andreu": {
+      "shelter": 75,
+      "toilet": 11,
+      "water": 149,
+      "wifi": 28
+    },
+    "Sant Martí": {
+      "shelter": 71,
+      "toilet": 16,
+      "water": 327,
+      "wifi": 93
+    },
+    "Sants-Montjuïc": {
+      "shelter": 58,
+      "toilet": 22,
+      "water": 213,
+      "wifi": 51
+    },
+    "Sarrià-Sant Gervasi": {
+      "shelter": 40,
+      "toilet": 11,
+      "water": 145,
+      "wifi": 60
+    }
+  },
+  "nearest_to_sagrada_familia": {
+    "water": {
+      "name": "Sardenya",
+      "address": "C MALLORCA 406",
+      "distance_m": 98
+    },
+    "toilet": {
+      "name": "WC Públic *Centre de Serveis Socials Sagrada Família",
+      "address": "Carrer de Nàpols 244",
+      "distance_m": 279
+    },
+    "wifi": {
+      "name": "Punt de connexió Barcelona WiFi a la cruïlla del carrer Provença amb Marina",
+      "address": "C Provença 443",
+      "distance_m": 79
+    },
+    "shelter": {
+      "name": "Gelateria Casa Sanzano",
+      "address": "Carrer de Lepant 276",
+      "distance_m": 233
+    }
+  },
+  "fountains_per_toilet": 10.7
+}

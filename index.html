@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BCN SOS — Agua, baño, wifi y refugio climático cerca de ti</title>
+<meta name="description" content="Mapa gratuito con datos oficiales del Ajuntament de Barcelona: fuentes de agua potable, lavabos públicos, wifi gratuito y refugios climáticos cerca de ti.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#14213d;background:#f7f9fc}
+header{padding:16px 18px 8px}h1{margin:0;font-size:clamp(22px,4vw,34px)}p.sub{margin:6px 0;color:#445}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px;align-items:center}
+button,select,input{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #b9c4d6;background:#fff;cursor:pointer}
+button.primary{background:#0b5cad;color:#fff;border-color:#0b5cad;font-weight:700}
+.chip[aria-pressed="true"]{background:#14213d;color:#fff}
+#map{height:52vh;min-height:340px;margin:0 18px;border-radius:14px;border:1px solid #ccd6e4}
+#results{padding:14px 18px 28px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#fff;border:1px solid #dde5f0;border-radius:12px;padding:12px}
+.card b{font-size:17px}.dist{font-weight:800;color:#0b5cad}.small{color:#556;font-size:14px}
+footer{padding:0 18px 24px;color:#556;font-size:14px}
+</style></head><body>
+<header><h1>BCN SOS: agua, baño, wifi y refugio cerca de ti</h1>
+<p class="sub">3.113 puntos oficiales del Ajuntament de Barcelona en un solo mapa. Sin registro, sin pagar. <span id="counts"></span></p></header>
+<div class="bar">
+<button class="primary" id="geo">📍 Usar mi ubicación</button>
+<select id="preset" aria-label="Lugar de ejemplo">
+<option value="41.4036,2.1744">Ejemplo: Sagrada Família</option>
+<option value="41.3874,2.1686">Plaça de Catalunya</option>
+<option value="41.4145,2.1527">Park Güell</option>
+<option value="41.3790,2.1400">Estació de Sants</option>
+<option value="41.3754,2.1901">La Barceloneta</option>
+</select>
+<span id="filters"></span>
+</div>
+<div id="map" role="application" aria-label="Mapa de puntos esenciales de Barcelona"></div>
+<section id="results" aria-live="polite"></section>
+<footer>Datos: Open Data BCN (Ajuntament de Barcelona), CC BY 4.0, consultados el 2026-12-29. La distancia es en línea recta; comprueba horarios en el sitio. Hecho por Abdullah Fasih — código y fuentes en GitHub.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data/places.js"></script>
+<script>
+const TYPES={water:["💧 Agua potable","#0b5cad"],toilet:["🚻 Lavabo público","#7b2d8b"],wifi:["📶 Wifi gratuito","#0a7a42"],shelter:["🌳 Refugio climático","#c25e00"]};
+let origin=[41.4036,2.1744], active=new Set(Object.keys(TYPES));
+const map=L.map('map').setView(origin,14);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
+let layer=L.layerGroup().addTo(map), me=null;
+document.getElementById('counts').textContent=Object.entries(TYPES).map(([k,v])=>v[0].split(' ').slice(1).join(' ')+': '+SUMMARY.counts[k].toLocaleString('es')).join(' · ');
+const filters=document.getElementById('filters');
+Object.entries(TYPES).forEach(([k,v])=>{const b=document.createElement('button');b.className='chip';b.textContent=v[0];b.setAttribute('aria-pressed','true');
+b.onclick=()=>{active.has(k)?active.delete(k):active.add(k);b.setAttribute('aria-pressed',active.has(k));render()};filters.appendChild(b)});
+function distM(a,b){const R=6371000,p=Math.PI/180;const h=Math.sin((b[0]-a[0])*p/2)**2+Math.cos(a[0]*p)*Math.cos(b[0]*p)*Math.sin((b[1]-a[1])*p/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function fmt(m){return m<1000?Math.round(m)+' m':(m/1000).toFixed(1).replace('.',',')+' km'}
+function render(){
+ layer.clearLayers();
+ if(me)me.remove();
+ me=L.circleMarker(origin,{radius:9,color:'#d90429',fillColor:'#d90429',fillOpacity:1}).addTo(map).bindPopup('Tú / punto elegido');
+ const near=PLACES.filter(p=>active.has(p.type)).map(p=>({...p,d:distM(origin,[p.lat,p.lon])})).sort((a,b)=>a.d-b.d);
+ near.slice(0,120).forEach(p=>L.circleMarker([p.lat,p.lon],{radius:6,color:TYPES[p.type][1],fillColor:TYPES[p.type][1],fillOpacity:.85})
+   .addTo(layer).bindPopup(`<b>${TYPES[p.type][0]}</b><br>${p.name}<br>${p.address} · ${p.neighbourhood}<br><b>${fmt(p.d)}</b>`));
+ const best={}; near.forEach(p=>{if(!best[p.type])best[p.type]=p});
+ document.getElementById('results').innerHTML=Object.keys(TYPES).filter(k=>active.has(k)&&best[k]).map(k=>{const p=best[k];
+  return `<article class="card"><div>${TYPES[k][0]}</div><b>${p.name}</b><div class="dist">${fmt(p.d)} en línea recta</div>
+  <div class="small">${p.address} · ${p.neighbourhood} · ${p.district}</div>
+  <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">Cómo llegar →</a></article>`}).join('')
+  +`<article class="card"><b>Prueba con tu caso real</b><div class="small">Pulsa «Usar mi ubicación» o elige un lugar. Si un punto ya no existe o falta uno, dilo en los issues de GitHub: así mejora para todos.</div></article>`;
+}
+document.getElementById('preset').onchange=e=>{origin=e.target.value.split(',').map(Number);map.setView(origin,15);render()};
+document.getElementById('geo').onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(
+ pos=>{origin=[pos.coords.latitude,pos.coords.longitude];map.setView(origin,16);render()},
+ ()=>alert('No se pudo obtener tu ubicación. Elige un lugar de ejemplo.')):alert('Tu navegador no ofrece ubicación.');
+map.on('click',e=>{origin=[e.latlng.lat,e.latlng.lng];render()});
+render();
+</script></body></html>
