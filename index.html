@@ -1,70 +1,239 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="ca"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BCN SOS — Agua, baño, wifi y refugio climático cerca de ti</title>
-<meta name="description" content="Mapa gratuito con datos oficiales del Ajuntament de Barcelona: fuentes de agua potable, lavabos públicos, wifi gratuito y refugios climáticos cerca de ti.">
+<title>BCN SOS — Aigua, lavabo, wifi i refugi climàtic a prop teu</title>
+<meta name="description" content="Mapa gratuït amb dades oficials de l'Ajuntament de Barcelona: fonts d'aigua potable, lavabos públics, wifi gratuït i refugis climàtics a prop teu. Sense registre.">
+<meta property="og:title" content="BCN SOS — Barcelona Essentials Map">
+<meta property="og:description" content="3.113 punts oficials en un sol mapa: aigua, lavabo, wifi i refugi climàtic a prop teu.">
+<meta property="og:image" content="https://socabdul.github.io/barcelona-essentials-map/assets/cover.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🆘</text></svg>">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#14213d;background:#f7f9fc}
-header{padding:16px 18px 8px}h1{margin:0;font-size:clamp(22px,4vw,34px)}p.sub{margin:6px 0;color:#445}
-.bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px;align-items:center}
-button,select,input{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #b9c4d6;background:#fff;cursor:pointer}
-button.primary{background:#0b5cad;color:#fff;border-color:#0b5cad;font-weight:700}
-.chip[aria-pressed="true"]{background:#14213d;color:#fff}
-#map{height:52vh;min-height:340px;margin:0 18px;border-radius:14px;border:1px solid #ccd6e4}
-#results{padding:14px 18px 28px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:#fff;border:1px solid #dde5f0;border-radius:12px;padding:12px}
-.card b{font-size:17px}.dist{font-weight:800;color:#0b5cad}.small{color:#556;font-size:14px}
-footer{padding:0 18px 24px;color:#556;font-size:14px}
+:root{--ink:#13233f;--muted:#5a6b84;--line:#e2e9f2;--bg:#f6f8fb;--card:#fff;--accent:#0b5cad;--radius:16px;
+--water:#0b7fd4;--toilet:#8b3fa0;--wifi:#0a9455;--shelter:#e06c00}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 6px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(26px,5vw,40px);letter-spacing:-.02em;line-height:1.08}
+h1 .sos{color:#d90429}
+.sub{margin:8px 0 0;color:var(--muted);font-size:16px;max-width:640px;line-height:1.45}
+.lang{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.lang button{border:0;background:transparent;padding:6px 12px;border-radius:999px;font-weight:700;color:var(--muted);cursor:pointer;font-size:14px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:16px 0 12px;box-shadow:0 6px 24px rgba(19,35,63,.06)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row+.row{margin-top:10px}
+button,select,input{font:inherit;font-size:15px}
+.btn{padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
+select,input[type=search]{padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+input[type=search]{flex:1 1 200px;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700;color:var(--muted);transition:all .15s}
+.chip .dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.chip .n{font-weight:600;font-size:13px;opacity:.75}
+.chip[aria-pressed="true"]{color:#fff}
+.chip[data-k=water][aria-pressed="true"]{background:var(--water);border-color:var(--water)}
+.chip[data-k=toilet][aria-pressed="true"]{background:var(--toilet);border-color:var(--toilet)}
+.chip[data-k=wifi][aria-pressed="true"]{background:var(--wifi);border-color:var(--wifi)}
+.chip[data-k=shelter][aria-pressed="true"]{background:var(--shelter);border-color:var(--shelter)}
+.chip[data-k=water]{color:var(--water)}.chip[data-k=toilet]{color:var(--toilet)}
+.chip[data-k=wifi]{color:var(--wifi)}.chip[data-k=shelter]{color:var(--shelter)}
+.chip[aria-pressed="false"]{opacity:.45}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:7px 12px;border-radius:999px;font-weight:700;color:var(--muted);cursor:pointer;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.label{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:2px}
+#status{margin:4px 2px 10px;color:var(--muted);font-size:15px}
+#status b{color:var(--ink)}
+#map{height:54vh;min-height:360px;border-radius:var(--radius);border:1px solid var(--line);z-index:0}
+h2{font-size:20px;margin:26px 0 12px;letter-spacing:-.01em}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--line);border-radius:var(--radius);padding:14px}
+.card.water{border-top-color:var(--water)}.card.toilet{border-top-color:var(--toilet)}
+.card.wifi{border-top-color:var(--wifi)}.card.shelter{border-top-color:var(--shelter)}
+.card .cat{font-weight:800;font-size:14px}
+.card .name{font-weight:700;font-size:17px;margin:4px 0;line-height:1.3}
+.card .dist{font-size:24px;font-weight:900;letter-spacing:-.02em}
+.card .small,.item .small{color:var(--muted);font-size:14px;line-height:1.4}
+.go{display:inline-block;margin-top:10px;font-weight:800;color:var(--accent);text-decoration:none}
+.go:hover{text-decoration:underline}
+#list{display:grid;gap:8px;padding-bottom:8px}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;text-align:left;width:100%}
+.item:hover{border-color:#c4d2e4}
+.item .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.item .grow{flex:1;min-width:0}
+.item .name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .d{font-weight:900;white-space:nowrap}
+.empty{background:var(--card);border:1px dashed #c4d2e4;border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted)}
+footer{padding:22px 0 34px;color:var(--muted);font-size:14px;line-height:1.55}
+footer a{color:var(--accent);font-weight:700}
+:focus-visible{outline:3px solid #7db8e8;outline-offset:2px}
+@media(max-width:560px){#map{height:46vh}.btn.primary{flex:1}select{flex:1}}
 </style></head><body>
-<header><h1>BCN SOS: agua, baño, wifi y refugio cerca de ti</h1>
-<p class="sub">3.113 puntos oficiales del Ajuntament de Barcelona en un solo mapa. Sin registro, sin pagar. <span id="counts"></span></p></header>
-<div class="bar">
-<button class="primary" id="geo">📍 Usar mi ubicación</button>
-<select id="preset" aria-label="Lugar de ejemplo">
-<option value="41.4036,2.1744">Ejemplo: Sagrada Família</option>
-<option value="41.3874,2.1686">Plaça de Catalunya</option>
-<option value="41.4145,2.1527">Park Güell</option>
-<option value="41.3790,2.1400">Estació de Sants</option>
-<option value="41.3754,2.1901">La Barceloneta</option>
-</select>
-<span id="filters"></span>
+<div class="wrap">
+<header>
+<div>
+<h1><span class="sos">BCN SOS</span> <span id="t-title"></span></h1>
+<p class="sub" id="t-sub"></p>
 </div>
-<div id="map" role="application" aria-label="Mapa de puntos esenciales de Barcelona"></div>
-<section id="results" aria-live="polite"></section>
-<footer>Datos: Open Data BCN (Ajuntament de Barcelona), CC BY 4.0, consultados el 2026-12-29. La distancia es en línea recta; comprueba horarios en el sitio. Hecho por Abdullah Fasih — código y fuentes en GitHub.</footer>
+<nav class="lang" aria-label="Idioma / Language">
+<button data-lang="ca" aria-pressed="true">CA</button>
+<button data-lang="es" aria-pressed="false">ES</button>
+<button data-lang="en" aria-pressed="false">EN</button>
+</nav>
+</header>
+
+<section class="panel" aria-label="Filtres">
+<div class="row">
+<button class="btn primary" id="geo"></button>
+<select id="preset" aria-label="Lloc"></select>
+<button class="btn" id="share"></button>
+</div>
+<div class="row" id="filters" role="group"></div>
+<div class="row">
+<span class="label" id="t-dist"></span>
+<span class="seg" id="distseg"></span>
+<select id="district" aria-label="Districte"></select>
+<input type="search" id="q" autocomplete="off">
+<button class="btn" id="reset"></button>
+</div>
+</section>
+
+<p id="status" aria-live="polite"></p>
+<div id="map" role="application" aria-label="Mapa"></div>
+
+<h2 id="t-nearest"></h2>
+<section class="grid" id="best"></section>
+
+<h2 id="t-list"></h2>
+<section id="list"></section>
+
+<footer id="t-footer"></footer>
+</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data/places.js"></script>
 <script>
-const TYPES={water:["💧 Agua potable","#0b5cad"],toilet:["🚻 Lavabo público","#7b2d8b"],wifi:["📶 Wifi gratuito","#0a7a42"],shelter:["🌳 Refugio climático","#c25e00"]};
-let origin=[41.4036,2.1744], active=new Set(Object.keys(TYPES));
-const map=L.map('map').setView(origin,14);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
-let layer=L.layerGroup().addTo(map), me=null;
-document.getElementById('counts').textContent=Object.entries(TYPES).map(([k,v])=>v[0].split(' ').slice(1).join(' ')+': '+SUMMARY.counts[k].toLocaleString('es')).join(' · ');
-const filters=document.getElementById('filters');
-Object.entries(TYPES).forEach(([k,v])=>{const b=document.createElement('button');b.className='chip';b.textContent=v[0];b.setAttribute('aria-pressed','true');
-b.onclick=()=>{active.has(k)?active.delete(k):active.add(k);b.setAttribute('aria-pressed',active.has(k));render()};filters.appendChild(b)});
+const I18N={
+ca:{title:"aigua, lavabo, wifi i refugi a prop teu",sub:"3.113 punts oficials de l'Ajuntament de Barcelona en un sol mapa. Gratuït i sense registre. Toca el mapa o usa la teva ubicació.",
+geo:"📍 A prop meu",share:"🔗 Compartir",shared:"Enllaç copiat ✓",dist:"Distància",all:"Tot",district:"Tots els districtes",search:"Cerca carrer, barri o lloc…",reset:"↺ Reinicia",
+nearest:"El més proper de cada tipus",list:"Resultats, del més proper al més lluny",go:"Com arribar-hi →",straight:"en línia recta",
+showing:(n,t)=>`Mostrant <b>${n}</b> de <b>${t}</b> punts`,near:(d)=>`a menys de <b>${d}</b> del punt triat`,none:"Cap punt amb aquests filtres. Prova amb més distància o activa més categories.",
+you:"Tu / punt triat",geoErr:"No s'ha pogut obtenir la teva ubicació. Tria un lloc o toca el mapa.",
+cats:{water:"💧 Aigua potable",toilet:"🚻 Lavabo públic",wifi:"📶 Wifi gratuït",shelter:"🌳 Refugi climàtic"},
+footer:`Dades: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, consultades el 29-12-2026. La distància és en línia recta; comprova els horaris al lloc. Fet per Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">codi i fonts a GitHub</a>. Si un punt ja no existeix o en falta un, digues-ho als issues: així millora per a tothom.`},
+es:{title:"agua, baño, wifi y refugio cerca de ti",sub:"3.113 puntos oficiales del Ajuntament de Barcelona en un solo mapa. Gratis y sin registro. Toca el mapa o usa tu ubicación.",
+geo:"📍 Cerca de mí",share:"🔗 Compartir",shared:"Enlace copiado ✓",dist:"Distancia",all:"Todo",district:"Todos los distritos",search:"Busca calle, barrio o lugar…",reset:"↺ Reiniciar",
+nearest:"Lo más cercano de cada tipo",list:"Resultados, del más cercano al más lejano",go:"Cómo llegar →",straight:"en línea recta",
+showing:(n,t)=>`Mostrando <b>${n}</b> de <b>${t}</b> puntos`,near:(d)=>`a menos de <b>${d}</b> del punto elegido`,none:"Ningún punto con estos filtros. Prueba con más distancia o activa más categorías.",
+you:"Tú / punto elegido",geoErr:"No se pudo obtener tu ubicación. Elige un lugar o toca el mapa.",
+cats:{water:"💧 Agua potable",toilet:"🚻 Lavabo público",wifi:"📶 Wifi gratuito",shelter:"🌳 Refugio climático"},
+footer:`Datos: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, consultados el 29-12-2026. La distancia es en línea recta; comprueba horarios en el sitio. Hecho por Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">código y fuentes en GitHub</a>. Si un punto ya no existe o falta uno, dilo en los issues: así mejora para todos.`},
+en:{title:"water, toilet, wifi and shelter near you",sub:"3,113 official City of Barcelona points on one map. Free, no sign-up. Tap the map or use your location.",
+geo:"📍 Near me",share:"🔗 Share",shared:"Link copied ✓",dist:"Distance",all:"All",district:"All districts",search:"Search street, neighbourhood or place…",reset:"↺ Reset",
+nearest:"Nearest of each kind",list:"Results, nearest first",go:"Directions →",straight:"straight-line",
+showing:(n,t)=>`Showing <b>${n}</b> of <b>${t}</b> points`,near:(d)=>`within <b>${d}</b> of the chosen point`,none:"No points match these filters. Try a wider distance or switch more categories on.",
+you:"You / chosen point",geoErr:"Could not get your location. Pick a place or tap the map.",
+cats:{water:"💧 Drinking water",toilet:"🚻 Public toilet",wifi:"📶 Free wifi",shelter:"🌳 Climate shelter"},
+footer:`Data: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, accessed 2026-12-29. Distances are straight-line; check opening hours on site. Made by Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">code and sources on GitHub</a>. If a point no longer exists or one is missing, say so in the issues: that is how it improves for everyone.`}
+};
+const COLORS={water:"#0b7fd4",toilet:"#8b3fa0",wifi:"#0a9455",shelter:"#e06c00"};
+const KEYS=Object.keys(COLORS);
+const PRESETS=[["Sagrada Família",41.4036,2.1744],["Plaça de Catalunya",41.3874,2.1686],["Park Güell",41.4145,2.1527],["Estació de Sants",41.3790,2.1400],["La Barceloneta",41.3754,2.1901],["Camp Nou",41.3809,2.1228],["Glòries",41.4036,2.1865]];
+const DISTS=[300,500,1000,2000,0];
+const params=new URLSearchParams(location.search);
+let lang=I18N[params.get("lang")]?params.get("lang"):(navigator.language||"ca").slice(0,2);
+if(!I18N[lang])lang="ca";
+let origin=[41.4036,2.1744],active=new Set(KEYS),maxD=1000,district="",query="";
+if(params.get("lat")&&params.get("lon"))origin=[+params.get("lat"),+params.get("lon")];
+if(params.get("cats"))active=new Set(params.get("cats").split(",").filter(k=>KEYS.includes(k)));
+if(params.get("d")!==null&&DISTS.includes(+params.get("d")))maxD=+params.get("d");
+const $=id=>document.getElementById(id);
+const t=()=>I18N[lang];
+const map=L.map("map",{scrollWheelZoom:true}).setView(origin,15);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:19}).addTo(map);
+let layer=L.layerGroup().addTo(map),me=null,ring=null,markers={};
 function distM(a,b){const R=6371000,p=Math.PI/180;const h=Math.sin((b[0]-a[0])*p/2)**2+Math.cos(a[0]*p)*Math.cos(b[0]*p)*Math.sin((b[1]-a[1])*p/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
-function fmt(m){return m<1000?Math.round(m)+' m':(m/1000).toFixed(1).replace('.',',')+' km'}
-function render(){
- layer.clearLayers();
- if(me)me.remove();
- me=L.circleMarker(origin,{radius:9,color:'#d90429',fillColor:'#d90429',fillOpacity:1}).addTo(map).bindPopup('Tú / punto elegido');
- const near=PLACES.filter(p=>active.has(p.type)).map(p=>({...p,d:distM(origin,[p.lat,p.lon])})).sort((a,b)=>a.d-b.d);
- near.slice(0,120).forEach(p=>L.circleMarker([p.lat,p.lon],{radius:6,color:TYPES[p.type][1],fillColor:TYPES[p.type][1],fillOpacity:.85})
-   .addTo(layer).bindPopup(`<b>${TYPES[p.type][0]}</b><br>${p.name}<br>${p.address} · ${p.neighbourhood}<br><b>${fmt(p.d)}</b>`));
- const best={}; near.forEach(p=>{if(!best[p.type])best[p.type]=p});
- document.getElementById('results').innerHTML=Object.keys(TYPES).filter(k=>active.has(k)&&best[k]).map(k=>{const p=best[k];
-  return `<article class="card"><div>${TYPES[k][0]}</div><b>${p.name}</b><div class="dist">${fmt(p.d)} en línea recta</div>
-  <div class="small">${p.address} · ${p.neighbourhood} · ${p.district}</div>
-  <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">Cómo llegar →</a></article>`}).join('')
-  +`<article class="card"><b>Prueba con tu caso real</b><div class="small">Pulsa «Usar mi ubicación» o elige un lugar. Si un punto ya no existe o falta uno, dilo en los issues de GitHub: así mejora para todos.</div></article>`;
+function fmt(m){return m<1000?Math.round(m)+" m":(m/1000).toFixed(1).replace(".",lang==="en"?".":",")+" km"}
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function syncURL(){const p=new URLSearchParams({lang,lat:origin[0].toFixed(5),lon:origin[1].toFixed(5),cats:[...active].join(","),d:maxD});
+history.replaceState(null,"","?"+p)}
+function filtered(){
+ const q=norm(query.trim());
+ return PLACES.filter(p=>active.has(p.type)&&(!district||p.district===district)
+  &&(!q||norm(p.name+" "+p.address+" "+p.neighbourhood+" "+p.district).includes(q)))
+  .map(p=>({...p,d:distM(origin,[p.lat,p.lon])}))
+  .filter(p=>!maxD||p.d<=maxD).sort((a,b)=>a.d-b.d);
 }
-document.getElementById('preset').onchange=e=>{origin=e.target.value.split(',').map(Number);map.setView(origin,15);render()};
-document.getElementById('geo').onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(
+function popup(p){return `<b>${t().cats[p.type]}</b><br><b>${esc(p.name)}</b><br>${esc(p.address)} · ${esc(p.neighbourhood)}<br><b>${fmt(p.d)}</b> ${t().straight}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">${t().go}</a>`}
+function render(){
+ syncURL();
+ layer.clearLayers();markers={};
+ if(me)me.remove(); if(ring)ring.remove();
+ if(maxD)ring=L.circle(origin,{radius:maxD,color:"#0b5cad",weight:1.5,dashArray:"6 6",fillOpacity:.04}).addTo(map);
+ me=L.circleMarker(origin,{radius:9,color:"#fff",weight:3,fillColor:"#d90429",fillOpacity:1}).addTo(map).bindPopup(t().you);
+ const near=filtered();
+ near.slice(0,300).forEach(p=>{const m=L.circleMarker([p.lat,p.lon],{radius:7,color:"#fff",weight:1.5,fillColor:COLORS[p.type],fillOpacity:.95})
+   .addTo(layer).bindPopup(popup(p));markers[p.lat+","+p.lon]=m});
+ $("status").innerHTML=t().showing(Math.min(near.length,300).toLocaleString(lang),near.length.toLocaleString(lang))
+   +(maxD?" · "+t().near(fmt(maxD)):"");
+ const best={};near.forEach(p=>{if(!best[p.type])best[p.type]=p});
+ $("best").innerHTML=KEYS.filter(k=>active.has(k)&&best[k]).map(k=>{const p=best[k];
+  return `<article class="card ${k}"><div class="cat">${t().cats[k]}</div><div class="name">${esc(p.name)}</div>
+  <div class="dist" style="color:${COLORS[k]}">${fmt(p.d)}</div>
+  <div class="small">${esc(p.address)} · ${esc(p.neighbourhood)} · ${esc(p.district)}</div>
+  <a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">${t().go}</a></article>`}).join("")
+  ||`<div class="empty">${t().none}</div>`;
+ $("list").innerHTML=near.slice(0,30).map(p=>
+  `<button class="item" data-lat="${p.lat}" data-lon="${p.lon}"><span class="dot" style="background:${COLORS[p.type]}"></span>
+   <span class="grow"><span class="name">${esc(p.name)}</span><br><span class="small">${t().cats[p.type]} · ${esc(p.address)} · ${esc(p.neighbourhood)}</span></span>
+   <span class="d">${fmt(p.d)}</span></button>`).join("")
+  ||`<div class="empty">${t().none}</div>`;
+ document.querySelectorAll(".item").forEach(el=>el.onclick=()=>{
+   const lat=+el.dataset.lat,lon=+el.dataset.lon;map.setView([lat,lon],17);
+   const m=markers[lat+","+lon];if(m)m.openPopup();
+   $("map").scrollIntoView({behavior:"smooth",block:"center"});});
+}
+function buildControls(){
+ document.documentElement.lang=lang;
+ $("t-title").textContent="— "+t().title;$("t-sub").textContent=t().sub;
+ $("geo").textContent=t().geo;$("share").textContent=t().share;
+ $("t-dist").textContent=t().dist;$("q").placeholder=t().search;$("reset").textContent=t().reset;
+ $("t-nearest").textContent=t().nearest;$("t-list").textContent=t().list;
+ $("t-footer").innerHTML=t().footer;
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ const f=$("filters");f.innerHTML="";
+ KEYS.forEach(k=>{const b=document.createElement("button");b.className="chip";b.dataset.k=k;
+  b.setAttribute("aria-pressed",active.has(k));
+  b.innerHTML=`<span class="dot"></span>${t().cats[k]} <span class="n">${SUMMARY.counts[k].toLocaleString(lang)}</span>`;
+  b.onclick=()=>{active.has(k)?active.delete(k):active.add(k);b.setAttribute("aria-pressed",active.has(k));render()};
+  f.appendChild(b)});
+ const seg=$("distseg");seg.innerHTML="";
+ DISTS.forEach(d=>{const b=document.createElement("button");b.textContent=d?fmt(d):t().all;
+  b.setAttribute("aria-pressed",maxD===d);
+  b.onclick=()=>{maxD=d;seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));
+   b.setAttribute("aria-pressed","true");render()};
+  seg.appendChild(b)});
+ const ds=$("district");const cur=district;
+ ds.innerHTML=`<option value="">${t().district}</option>`+
+  [...new Set(PLACES.map(p=>p.district))].sort().map(d=>`<option ${d===cur?"selected":""}>${esc(d)}</option>`).join("");
+ const pr=$("preset");
+ pr.innerHTML=PRESETS.map(([n,la,lo])=>`<option value="${la},${lo}">${n}</option>`).join("");
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;buildControls();render()});
+$("preset").onchange=e=>{origin=e.target.value.split(",").map(Number);map.setView(origin,15);render()};
+$("district").onchange=e=>{district=e.target.value;render()};
+let qt;$("q").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{query=e.target.value;render()},180)};
+$("reset").onclick=()=>{active=new Set(KEYS);maxD=1000;district="";query="";$("q").value="";buildControls();render()};
+$("geo").onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(
  pos=>{origin=[pos.coords.latitude,pos.coords.longitude];map.setView(origin,16);render()},
- ()=>alert('No se pudo obtener tu ubicación. Elige un lugar de ejemplo.')):alert('Tu navegador no ofrece ubicación.');
-map.on('click',e=>{origin=[e.latlng.lat,e.latlng.lng];render()});
-render();
+ ()=>alert(t().geoErr),{enableHighAccuracy:true,timeout:10000}):alert(t().geoErr);
+$("share").onclick=async()=>{syncURL();const url=location.href;
+ if(navigator.share){try{await navigator.share({title:"BCN SOS",url})}catch(e){}}
+ else{await navigator.clipboard.writeText(url);$("share").textContent=t().shared;
+  setTimeout(()=>$("share").textContent=t().share,2200)}};
+map.on("click",e=>{origin=[e.latlng.lat,e.latlng.lng];render()});
+buildControls();render();
 </script></body></html>
