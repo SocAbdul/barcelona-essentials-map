@@ -44,3 +44,29 @@ Note: `equipament-sanitat` CAP rows carry no coordinates, so health uses
 `sanitat-hospitals-atencio-primaria` instead. Libraries include specialised
 and university libraries listed in the official guide, not only the municipal
 network. No OAC layer: no verified geolocated dataset was found in this pass.
+
+## Layers added 2026-12-30 (v4 transport + more, official, CC BY 4.0)
+
+| Layer | Dataset / feed | Records used |
+|---|---|---:|
+| Metro stations (accesses aggregated, lines where listed) | `transports` | 138 |
+| Bus stops (line-at-stop records aggregated by stop, with lines) | `estacions-bus` | 2,384 |
+| Tram stops (with lines) | `transports` | 55 |
+| FGC stations | `transports` | 33 |
+| Rodalies stations (incl. airport train) | `transports` | 26 |
+| Bicing stations | B:SM GBFS `station_information` (city open-data copy `informacio-estacions-bicing` is CC BY 4.0 but token-gated/403; GBFS is the same official station list) | 548 |
+| Taxi ranks | `equipament-transports-i-serveis-relacionats` (Parades Taxi) | 293 |
+| Bike parking | `equipament-transports-i-serveis-relacionats` (Punts d'ancoratge) | 3,236 |
+| Pharmacies (official list + hours, NOT on-duty rota) | `sanitat-farmacies` | 1,020 |
+| EV charging | `equipament-transports-i-serveis-relacionats` (Punts de recàrrega) | 115 |
+
+Total snapshot: **12,369 points across 21 layers**, accessed 2026-12-30.
+Metro/bus/tram rows in the source are accesses or line-at-stop records, so
+counts are aggregated stations/stops, not raw rows; metro lines are shown
+only where the source names them. Transport includes nearby metropolitan
+stations inside the map bounding box (e.g. airport, Badalona), not only the
+municipality. Not added: on-duty pharmacies (no verified current rota),
+Escoles bressol / casals de gent gran / OAC (no verified geolocated dataset
+found in this pass). Title updated to "tot l'essencial de Barcelona a prop
+teu" / "todo lo esencial de Barcelona cerca de ti" / "everything essential
+in Barcelona near you".

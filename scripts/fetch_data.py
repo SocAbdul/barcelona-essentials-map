@@ -35,12 +35,30 @@ RESOURCES = {
     "play": ("equipament-cultura-i-lleure", "f3721b17-bf9e-4bdd-853c-cb6200e1b442",
              {"Àrees de jocs infantils"}),
     "dogs": ("arees-esbarjo-gossos-bcn", "2a2914ec-7690-4696-a81f-8fff2a691c97", None),
+    "pharmacy": ("sanitat-farmacies", "b89329ea-81ea-496c-9cd0-6758336e6c20", None),
+    "bikepark": ("equipament-transports-i-serveis-relacionats", "dd70f3f8-7abf-4f0a-934c-e2570e53e9cb",
+                 {"Punts d'ancoratge de bicicletes"}),
+    "evcharge": ("equipament-transports-i-serveis-relacionats", "dd70f3f8-7abf-4f0a-934c-e2570e53e9cb",
+                 {"Punts de recàrrega de vehicles elèctrics"}),
+    "taxi": ("equipament-transports-i-serveis-relacionats", "dd70f3f8-7abf-4f0a-934c-e2570e53e9cb",
+             {"Parades Taxi"}),
 }
+# Transport layers come from two official Open Data BCN datasets whose rows are
+# station accesses / line-at-stop records; they are aggregated to stations/stops.
+TRANSPORT_RESOURCES = {
+    "transports": "e07dec0d-4aeb-40f3-b987-e1f35e088ce2",   # metro/FGC/tram/RENFE accesses
+    "estacions-bus": "2d190658-93ac-4c43-a23f-c5d313b1ae9c",  # bus line-at-stop records
+}
+BICING_GBFS = "https://barcelona.publicbikesystem.net/customer/gbfs/v2/en/station_information"
 LABELS = {"water": "Drinking fountain", "toilet": "Public toilet",
           "wifi": "Free wifi point", "shelter": "Climate shelter",
           "library": "Biblioteca", "civic": "Centre cívic", "market": "Mercat municipal",
           "green": "Punt verd", "health": "CAP", "play": "Àrea de jocs infantils",
-          "dogs": "Àrea de gossos"}
+          "dogs": "Àrea de gossos", "pharmacy": "Farmàcia",
+          "bikepark": "Aparcament de bicicletes", "evcharge": "Punt de recàrrega elèctrica",
+          "taxi": "Parada de taxi", "metro": "Estació de metro", "bus": "Parada de bus",
+          "tram": "Parada de tramvia", "fgc": "Estació FGC", "rodalies": "Estació Rodalies",
+          "bicing": "Estació Bicing"}
 
 def fetch_all(resource_id):
     rows, offset, page = [], 0, 1000
@@ -92,6 +110,8 @@ def normalise(kind, rows, allowed=None):
             if name in ("Biblioteca", "Centre cívic") and r.get("institution_name"):
                 name = f"{name} — {r['institution_name'].strip()}"
             lat, lon = fnum(r.get("geo_epgs_4326_lat")), fnum(r.get("geo_epgs_4326_lon"))
+            if lat is None or lon is None:
+                lat, lon = fnum(r.get("geo_epgs_4326_x")), fnum(r.get("geo_epgs_4326_y"))
             addr = " ".join(x for x in [r.get("addresses_road_name"),
                                          r.get("addresses_start_street_number")] if x).strip()
             hood = r.get("addresses_neighborhood_name") or ""
@@ -112,6 +132,91 @@ def normalise(kind, rows, allowed=None):
         out.append(place)
     return out
 
+def _title(s):
+    return " ".join(w if w.isupper() and len(w) <= 3 else w.capitalize()
+                    for w in s.strip().split())
+
+def _agg(kind, items):
+    """items: (key, name, lat, lon, hood, dist, lines:set) -> aggregated places."""
+    groups = {}
+    for key, name, lat, lon, hood, dist, lines in items:
+        if lat is None or lon is None or not (41.3 < lat < 41.5 and 2.05 < lon < 2.3):
+            continue
+        g = groups.setdefault(key, {"name": name, "lats": [], "lons": [],
+                                    "hood": hood, "dist": dist, "lines": set()})
+        g["lats"].append(lat); g["lons"].append(lon); g["lines"] |= lines
+        g["hood"] = g["hood"] or hood; g["dist"] = g["dist"] or dist
+    out = []
+    for g in groups.values():
+        place = {"type": kind, "name": g["name"],
+                 "lat": round(sum(g["lats"]) / len(g["lats"]), 6),
+                 "lon": round(sum(g["lons"]) / len(g["lons"]), 6),
+                 "address": "", "neighbourhood": g["hood"], "district": g["dist"]}
+        if g["lines"]:
+            place["lines"] = ", ".join(sorted(g["lines"],
+                key=lambda x: (len(x), x)))
+        out.append(place)
+    return out
+
+def transport_places():
+    places, raw = [], {}
+    rows, total = fetch_all(TRANSPORT_RESOURCES["transports"]); raw["transports"] = total
+    metro, tram, fgc, rod = [], [], [], []
+    for r in rows:
+        capa, eq = r.get("NOM_CAPA") or "", (r.get("EQUIPAMENT") or "").strip()
+        lat, lon = fnum(r.get("LATITUD")), fnum(r.get("LONGITUD"))
+        hood, dist = r.get("NOM_BARRI") or "", r.get("NOM_DISTRICTE") or ""
+        if capa.startswith("Metro"):
+            m = re.match(r"METRO \(([^)]+)\) - (.+?)-?$", eq)
+            if m:
+                name, lines = m.group(2).strip(), {m.group(1)}
+            else:
+                name, lines = eq.split(" (")[0].rstrip("-").strip(), set()
+            metro.append((name.lower(), name, lat, lon, hood, dist, lines))
+        elif capa == "Tramvia":
+            m = re.match(r"TRAMVIA \(([^)]+)\) - (.+?)-?$", eq)
+            if m:
+                name = _title(m.group(2))
+                tram.append((name.lower(), name, lat, lon, hood, dist,
+                             {x.strip() for x in m.group(1).split(",")}))
+        elif capa.startswith("Ferrocarrils"):
+            name = _title(re.sub(r"^FGC - |-$", "", eq))
+            fgc.append((name.lower(), name, lat, lon, hood, dist, set()))
+        elif capa in ("RENFE", "Tren a l'aeroport"):
+            name = _title(re.sub(r"^(RENFE|Tren AEROPORT) - |-$", "", eq))
+            rod.append((name.lower(), name, lat, lon, hood, dist, set()))
+    places += _agg("metro", metro) + _agg("tram", tram)
+    places += _agg("fgc", fgc) + _agg("rodalies", rod)
+    rows, total = fetch_all(TRANSPORT_RESOURCES["estacions-bus"]); raw["bus"] = total
+    bus = []
+    for r in rows:
+        m = re.match(r"BUS -(.+?)-", r.get("EQUIPAMENT") or "")
+        if not m:
+            continue
+        lat, lon = fnum(r.get("LATITUD")), fnum(r.get("LONGITUD"))
+        bus.append(((r.get("LATITUD"), r.get("LONGITUD")), "Parada de bus",
+                    lat, lon, r.get("NOM_BARRI") or "",
+                    r.get("NOM_DISTRICTE") or "", {m.group(1)}))
+    places += _agg("bus", bus)
+    # Bicing: operator GBFS station_information (city open-data copy is CC BY 4.0
+    # but token-gated; GBFS is the same official station list, attribution B:SM).
+    req = urllib.request.Request(BICING_GBFS, headers={"User-Agent": "barcelona-essentials-map/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        stations = json.load(resp)["data"]["stations"]
+    raw["bicing"] = len(stations)
+    items = []
+    for st in stations:
+        cross = st.get("cross_street") or ""
+        dist = cross.split("-", 1)[1].split("/")[0] if "-" in cross else ""
+        hood = cross.split("/", 1)[1].split("-", 1)[-1] if "/" in cross else ""
+        items.append((st.get("station_id"), _title(st.get("name") or "Bicing"),
+                      fnum(st.get("lat")), fnum(st.get("lon")), hood, dist, set()))
+    bicing = _agg("bicing", items)
+    for p in bicing:
+        p["address"] = p["name"]
+    places += bicing
+    return places, raw
+
 def haversine_m(a, b):
     R = 6371000.0
     p1, p2 = math.radians(a[0]), math.radians(b[0])
@@ -127,6 +232,11 @@ def main():
         clean = normalise(kind, rows, allowed)
         print(kind, dataset, "raw", total, "clean", len(clean))
         places += clean
+    tplaces, traw = transport_places()
+    raw_totals.update(traw)
+    print("transport", {k: sum(1 for p in tplaces if p["type"] == k)
+                        for k in ("metro", "bus", "tram", "fgc", "rodalies", "bicing")})
+    places += tplaces
     seen, deduped = set(), []
     for p in places:
         k = (p["type"], p["name"], round(p["lat"], 5), round(p["lon"], 5))

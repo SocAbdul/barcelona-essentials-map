@@ -28,7 +28,7 @@ def test_normalise_dedupes_and_filters():
 def test_snapshot_integrity():
     places = json.loads((ROOT / "data/places.json").read_text(encoding="utf-8"))
     summary = json.loads((ROOT / "data/summary.json").read_text(encoding="utf-8"))
-    assert len(places) == summary["total_places"] > 3000
+    assert len(places) == summary["total_places"] > 10000
     assert summary["counts"]["water"] > summary["counts"]["toilet"] * 5
     assert all(41.3 < p["lat"] < 41.5 and 2.05 < p["lon"] < 2.3 for p in places)
-    assert all(p["type"] in {"water", "toilet", "wifi", "shelter"} for p in places)
+    assert all(p["type"] in {"water","toilet","wifi","shelter","library","civic","market","health","green","play","dogs","metro","bus","tram","fgc","rodalies","bicing","taxi","bikepark","pharmacy","evcharge"} for p in places)

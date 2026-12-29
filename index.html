@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ca"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BCN SOS — Aigua, lavabo, wifi i refugi climàtic a prop teu</title>
-<meta name="description" content="Mapa gratuït amb dades oficials de l'Ajuntament de Barcelona: fonts d'aigua potable, lavabos públics, wifi gratuït i refugis climàtics a prop teu. Sense registre.">
+<title>BCN SOS — Tot l'essencial de Barcelona a prop teu</title>
+<meta name="description" content="Mapa gratuït amb 12.369 punts oficials de Barcelona: aigua, lavabos, wifi, refugis, metro, bus, tramvia, Bicing, farmàcies i més, a prop teu. Sense registre.">
 <meta property="og:title" content="BCN SOS — Barcelona Essentials Map">
-<meta property="og:description" content="4.521 punts oficials en un sol mapa: aigua, lavabo, wifi i refugi climàtic a prop teu.">
+<meta property="og:description" content="12.369 punts oficials en un sol mapa: tot l'essencial de Barcelona a prop teu.">
 <meta property="og:image" content="https://socabdul.github.io/barcelona-essentials-map/assets/cover.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b5cad">
@@ -128,36 +128,36 @@ footer a{color:var(--accent);font-weight:700}
 <script src="data/places.js"></script>
 <script>
 const I18N={
-ca:{title:"aigua, lavabo, wifi i refugi a prop teu",sub:"{total} punts oficials de l'Ajuntament de Barcelona en un sol mapa. Gratuït i sense registre. Toca el mapa o usa la teva ubicació.",
+ca:{title:"tot l'essencial de Barcelona a prop teu",sub:"{total} punts oficials de Barcelona en un sol mapa. Gratuït i sense registre. Toca el mapa o usa la teva ubicació.",
 geo:"📍 A prop meu",share:"🔗 Compartir",shared:"Enllaç copiat ✓",dist:"Distància",all:"Tot",district:"Tots els districtes",search:"Cerca carrer, barri o lloc…",reset:"↺ Reinicia",
 nearest:"El més proper de cada tipus",list:"Resultats, del més proper al més lluny",go:"Com arribar-hi →",straight:"en línia recta",
 showing:(n,t)=>`Mostrant <b>${n}</b> de <b>${t}</b> punts`,near:(d)=>`a menys de <b>${d}</b> del punt triat`,none:"Cap punt amb aquests filtres. Prova amb més distància o activa més categories.",
 you:"Tu / punt triat",geoErr:"No s'ha pogut obtenir la teva ubicació. Tria un lloc o toca el mapa.",
-cats:{water:"💧 Aigua potable",toilet:"🚻 Lavabo públic",wifi:"📶 Wifi gratuït",shelter:"🌳 Refugi climàtic",library:"📚 Biblioteca",civic:"🏛️ Centre cívic",market:"🧺 Mercat municipal",health:"🏥 CAP / urgències",green:"♻️ Punt verd",play:"🛝 Àrea de jocs infantils",dogs:"🐕 Àrea de gossos"},
-short:{water:"💧 Aigua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 Refugis",library:"📚 Biblioteques",civic:"🏛️ Centres cívics",market:"🧺 Mercats",health:"🏥 CAP / salut",green:"♻️ Punts verds",play:"🛝 Jocs infantils",dogs:"🐕 Àrees de gossos"},
-filters:"Filtres per categoria",groups:["Essencials","Equipaments","Barri i família"],heat:"🌡️ Mode calor",heatHint:"Només aigua i refugis frescos a prop teu",favs:"⭐ Preferits",statsT:"Dins del radi triat",missing:"Sense cobertura en aquest radi",nearestIs:"el més proper és a",hours:"Horari (font oficial)",
-footer:`11 capes oficials (aigua, lavabos, wifi, refugis, biblioteques, centres cívics, mercats, CAP, punts verds, jocs infantils i àrees de gossos). Dades: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, consultades el 29-12-2026. La distància és en línia recta; comprova els horaris al lloc. Fet per Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">codi i fonts a GitHub</a>. Si un punt ja no existeix o en falta un, digues-ho als issues: així millora per a tothom.`},
-es:{title:"agua, baño, wifi y refugio cerca de ti",sub:"{total} puntos oficiales del Ajuntament de Barcelona en un solo mapa. Gratis y sin registro. Toca el mapa o usa tu ubicación.",
+cats:{water:"💧 Aigua potable",toilet:"🚻 Lavabo públic",wifi:"📶 Wifi gratuït",shelter:"🌳 Refugi climàtic",library:"📚 Biblioteca",civic:"🏛️ Centre cívic",market:"🧺 Mercat municipal",health:"🏥 CAP / urgències",green:"♻️ Punt verd",play:"🛝 Àrea de jocs infantils",dogs:"🐕 Àrea de gossos",metro:"🚇 Estació de metro",bus:"🚌 Parada de bus",tram:"🚊 Parada de tramvia",fgc:"🚆 Estació FGC",rodalies:"🚆 Estació Rodalies",bicing:"🚲 Estació Bicing",taxi:"🚕 Parada de taxi",bikepark:"🅿️ Aparcament de bicicletes",pharmacy:"💊 Farmàcia",evcharge:"🔌 Recàrrega elèctrica"},
+short:{water:"💧 Aigua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 Refugis",library:"📚 Biblioteques",civic:"🏛️ Centres cívics",market:"🧺 Mercats",health:"🏥 CAP / salut",green:"♻️ Punts verds",play:"🛝 Jocs infantils",dogs:"🐕 Àrees de gossos",metro:"🚇 Metro",bus:"🚌 Bus",tram:"🚊 Tramvia",fgc:"🚆 FGC",rodalies:"🚆 Rodalies",bicing:"🚲 Bicing",taxi:"🚕 Taxi",bikepark:"🅿️ Aparca-bicis",pharmacy:"💊 Farmàcies",evcharge:"🔌 Recàrrega EV"},
+filters:"Filtres per categoria",groups:["Essencials","Transport","Equipaments","Barri i família"],heat:"🌡️ Mode calor",heatHint:"Només aigua i refugis frescos a prop teu",favs:"⭐ Preferits",statsT:"Dins del radi triat",missing:"Sense cobertura en aquest radi",nearestIs:"el més proper és a",hours:"Horari (font oficial)",
+footer:`21 capes oficials (essencials, transport —metro, bus, tramvia, FGC, Rodalies, Bicing, taxi—, equipaments, farmàcies i barri). Dades: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona) i Bicing/B:SM (GBFS), CC BY 4.0, consultades el 30-12-2026. La distància és en línia recta; comprova horaris i línies al lloc. Fet per Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">codi i fonts a GitHub</a>. Si un punt ja no existeix o en falta un, digues-ho als issues: així millora per a tothom.`},
+es:{title:"todo lo esencial de Barcelona cerca de ti",sub:"{total} puntos oficiales de Barcelona en un solo mapa. Gratis y sin registro. Toca el mapa o usa tu ubicación.",
 geo:"📍 Cerca de mí",share:"🔗 Compartir",shared:"Enlace copiado ✓",dist:"Distancia",all:"Todo",district:"Todos los distritos",search:"Busca calle, barrio o lugar…",reset:"↺ Reiniciar",
 nearest:"Lo más cercano de cada tipo",list:"Resultados, del más cercano al más lejano",go:"Cómo llegar →",straight:"en línea recta",
 showing:(n,t)=>`Mostrando <b>${n}</b> de <b>${t}</b> puntos`,near:(d)=>`a menos de <b>${d}</b> del punto elegido`,none:"Ningún punto con estos filtros. Prueba con más distancia o activa más categorías.",
 you:"Tú / punto elegido",geoErr:"No se pudo obtener tu ubicación. Elige un lugar o toca el mapa.",
-cats:{water:"💧 Agua potable",toilet:"🚻 Lavabo público",wifi:"📶 Wifi gratuito",shelter:"🌳 Refugio climático",library:"📚 Biblioteca",civic:"🏛️ Centro cívico",market:"🧺 Mercado municipal",health:"🏥 CAP / urgencias",green:"♻️ Punto verde",play:"🛝 Área de juegos infantiles",dogs:"🐕 Área de perros"},
-short:{water:"💧 Agua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 Refugios",library:"📚 Bibliotecas",civic:"🏛️ Centros cívicos",market:"🧺 Mercados",health:"🏥 CAP / salud",green:"♻️ Puntos verdes",play:"🛝 Juegos infantiles",dogs:"🐕 Áreas de perros"},
-filters:"Filtros por categoría",groups:["Esenciales","Equipamientos","Barrio y familia"],heat:"🌡️ Modo calor",heatHint:"Solo agua y refugios frescos cerca de ti",favs:"⭐ Favoritos",statsT:"Dentro del radio elegido",missing:"Sin cobertura en este radio",nearestIs:"el más cercano está a",hours:"Horario (fuente oficial)",
-footer:`11 capas oficiales (agua, lavabos, wifi, refugios, bibliotecas, centros cívicos, mercados, CAP, puntos verdes, juegos infantiles y áreas de perros). Datos: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, consultados el 29-12-2026. La distancia es en línea recta; comprueba horarios en el sitio. Hecho por Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">código y fuentes en GitHub</a>. Si un punto ya no existe o falta uno, dilo en los issues: así mejora para todos.`},
-en:{title:"water, toilet, wifi and shelter near you",sub:"{total} official City of Barcelona points on one map. Free, no sign-up. Tap the map or use your location.",
+cats:{water:"💧 Agua potable",toilet:"🚻 Lavabo público",wifi:"📶 Wifi gratuito",shelter:"🌳 Refugio climático",library:"📚 Biblioteca",civic:"🏛️ Centro cívico",market:"🧺 Mercado municipal",health:"🏥 CAP / urgencias",green:"♻️ Punto verde",play:"🛝 Área de juegos infantiles",dogs:"🐕 Área de perros",metro:"🚇 Estación de metro",bus:"🚌 Parada de bus",tram:"🚊 Parada de tranvía",fgc:"🚆 Estación FGC",rodalies:"🚆 Estación Rodalies",bicing:"🚲 Estación Bicing",taxi:"🚕 Parada de taxi",bikepark:"🅿️ Aparcamiento de bicis",pharmacy:"💊 Farmacia",evcharge:"🔌 Recarga eléctrica"},
+short:{water:"💧 Agua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 Refugios",library:"📚 Bibliotecas",civic:"🏛️ Centros cívicos",market:"🧺 Mercados",health:"🏥 CAP / salud",green:"♻️ Puntos verdes",play:"🛝 Juegos infantiles",dogs:"🐕 Áreas de perros",metro:"🚇 Metro",bus:"🚌 Bus",tram:"🚊 Tranvía",fgc:"🚆 FGC",rodalies:"🚆 Rodalies",bicing:"🚲 Bicing",taxi:"🚕 Taxi",bikepark:"🅿️ Aparca-bicis",pharmacy:"💊 Farmacias",evcharge:"🔌 Recarga EV"},
+filters:"Filtros por categoría",groups:["Esenciales","Transporte","Equipamientos","Barrio y familia"],heat:"🌡️ Modo calor",heatHint:"Solo agua y refugios frescos cerca de ti",favs:"⭐ Favoritos",statsT:"Dentro del radio elegido",missing:"Sin cobertura en este radio",nearestIs:"el más cercano está a",hours:"Horario (fuente oficial)",
+footer:`21 capas oficiales (esenciales, transporte —metro, bus, tranvía, FGC, Rodalies, Bicing, taxi—, equipamientos, farmacias y barrio). Datos: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona) y Bicing/B:SM (GBFS), CC BY 4.0, consultados el 30-12-2026. La distancia es en línea recta; comprueba horarios y líneas en el sitio. Hecho por Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">código y fuentes en GitHub</a>. Si un punto ya no existe o falta uno, dilo en los issues: así mejora para todos.`},
+en:{title:"everything essential in Barcelona near you",sub:"{total} official Barcelona points on one map. Free, no sign-up. Tap the map or use your location.",
 geo:"📍 Near me",share:"🔗 Share",shared:"Link copied ✓",dist:"Distance",all:"All",district:"All districts",search:"Search street, neighbourhood or place…",reset:"↺ Reset",
 nearest:"Nearest of each kind",list:"Results, nearest first",go:"Directions →",straight:"straight-line",
 showing:(n,t)=>`Showing <b>${n}</b> of <b>${t}</b> points`,near:(d)=>`within <b>${d}</b> of the chosen point`,none:"No points match these filters. Try a wider distance or switch more categories on.",
 you:"You / chosen point",geoErr:"Could not get your location. Pick a place or tap the map.",
-cats:{water:"💧 Drinking water",toilet:"🚻 Public toilet",wifi:"📶 Free wifi",shelter:"🌳 Climate shelter",library:"📚 Library",civic:"🏛️ Civic centre",market:"🧺 Municipal market",health:"🏥 Primary care / urgent care",green:"♻️ Green point",play:"🛝 Children's play area",dogs:"🐕 Dog area"},
-short:{water:"💧 Water",toilet:"🚻 Toilets",wifi:"📶 Wifi",shelter:"🌳 Shelters",library:"📚 Libraries",civic:"🏛️ Civic centres",market:"🧺 Markets",health:"🏥 Health / CAP",green:"♻️ Green points",play:"🛝 Play areas",dogs:"🐕 Dog areas"},
-filters:"Category filters",groups:["Essentials","Facilities","Neighbourhood & family"],heat:"🌡️ Heat mode",heatHint:"Only water and cool shelters near you",favs:"⭐ Favourites",statsT:"Within the chosen radius",missing:"No coverage in this radius",nearestIs:"nearest is",hours:"Opening hours (official source)",
-footer:`11 official layers (water, toilets, wifi, shelters, libraries, civic centres, markets, primary care, green points, play areas and dog areas). Data: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, accessed 2026-12-29. Distances are straight-line; check opening hours on site. Made by Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">code and sources on GitHub</a>. If a point no longer exists or one is missing, say so in the issues: that is how it improves for everyone.`}
+cats:{water:"💧 Drinking water",toilet:"🚻 Public toilet",wifi:"📶 Free wifi",shelter:"🌳 Climate shelter",library:"📚 Library",civic:"🏛️ Civic centre",market:"🧺 Municipal market",health:"🏥 Primary care / urgent care",green:"♻️ Green point",play:"🛝 Children's play area",dogs:"🐕 Dog area",metro:"🚇 Metro station",bus:"🚌 Bus stop",tram:"🚊 Tram stop",fgc:"🚆 FGC station",rodalies:"🚆 Rodalies station",bicing:"🚲 Bicing station",taxi:"🚕 Taxi rank",bikepark:"🅿️ Bike parking",pharmacy:"💊 Pharmacy",evcharge:"🔌 EV charging"},
+short:{water:"💧 Water",toilet:"🚻 Toilets",wifi:"📶 Wifi",shelter:"🌳 Shelters",library:"📚 Libraries",civic:"🏛️ Civic centres",market:"🧺 Markets",health:"🏥 Health / CAP",green:"♻️ Green points",play:"🛝 Play areas",dogs:"🐕 Dog areas",metro:"🚇 Metro",bus:"🚌 Bus",tram:"🚊 Tram",fgc:"🚆 FGC",rodalies:"🚆 Rodalies",bicing:"🚲 Bicing",taxi:"🚕 Taxi",bikepark:"🅿️ Bike parking",pharmacy:"💊 Pharmacies",evcharge:"🔌 EV charging"},
+filters:"Category filters",groups:["Essentials","Transport","Facilities","Neighbourhood & family"],heat:"🌡️ Heat mode",heatHint:"Only water and cool shelters near you",favs:"⭐ Favourites",statsT:"Within the chosen radius",missing:"No coverage in this radius",nearestIs:"nearest is",hours:"Opening hours (official source)",
+footer:`21 official layers (essentials, transport —metro, bus, tram, FGC, Rodalies, Bicing, taxi—, facilities, pharmacies and neighbourhood). Data: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona) and Bicing/B:SM (GBFS), CC BY 4.0, accessed 2026-12-30. Distances are straight-line; check timetables and lines on site. Made by Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">code and sources on GitHub</a>. If a point no longer exists or one is missing, say so in the issues: that is how it improves for everyone.`}
 };
-const COLORS={water:"#0b7fd4",toilet:"#8b3fa0",wifi:"#0a9455",shelter:"#e06c00",library:"#5e60ce",civic:"#00695c",market:"#8d6e00",health:"#c62828",green:"#558b2f",play:"#ad1457",dogs:"#6d4c41"};
-const GROUPS=[["water","toilet","wifi","shelter"],["library","civic","market","health"],["green","play","dogs"]];
+const COLORS={water:"#0b7fd4",toilet:"#8b3fa0",wifi:"#0a9455",shelter:"#e06c00",metro:"#d90429",bus:"#1565c0",tram:"#00838f",fgc:"#6a1b9a",rodalies:"#ef6c00",bicing:"#c2185b",taxi:"#f9a825",bikepark:"#4e7a3a",library:"#5e60ce",civic:"#00695c",market:"#8d6e00",health:"#c62828",pharmacy:"#2e7d32",evcharge:"#283593",green:"#558b2f",play:"#ad1457",dogs:"#6d4c41"};
+const GROUPS=[["water","toilet","wifi","shelter"],["metro","bus","tram","fgc","rodalies","bicing","taxi","bikepark"],["library","civic","market","health","pharmacy","evcharge"],["green","play","dogs"]];
 const KEYS=Object.keys(COLORS);
 const PRESETS=[["Sagrada Família",41.4036,2.1744],["Plaça de Catalunya",41.3874,2.1686],["Park Güell",41.4145,2.1527],["Estació de Sants",41.3790,2.1400],["La Barceloneta",41.3754,2.1901],["Camp Nou",41.3809,2.1228],["Glòries",41.4036,2.1865]];
 const DISTS=[300,500,1000,2000,0];
@@ -185,11 +185,11 @@ history.replaceState(null,"","?"+p)}
 function filtered(){
  const q=norm(query.trim());
  return PLACES.filter(p=>(!favOnly||favs.has(favKey(p)))&&active.has(p.type)&&(!district||p.district===district)
-  &&(!q||norm(p.name+" "+p.address+" "+p.neighbourhood+" "+p.district).includes(q)))
+  &&(!q||norm(p.name+" "+p.address+" "+p.neighbourhood+" "+p.district+" "+(p.lines||"")).includes(q)))
   .map(p=>({...p,d:distM(origin,[p.lat,p.lon])}))
   .filter(p=>!maxD||p.d<=maxD).sort((a,b)=>a.d-b.d);
 }
-function popup(p){return `<b>${t().cats[p.type]}</b><br><b>${esc(p.name)}</b><br>${esc(p.address)} · ${esc(p.neighbourhood)}<br><b>${fmt(p.d)}</b> ${t().straight}${p.hours?`<br>🕐 ${esc(p.hours)}`:""}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">${t().go}</a>`}
+function popup(p){return `<b>${t().cats[p.type]}</b><br><b>${esc(p.name)}</b><br>${p.lines?`🚏 ${esc(p.lines)}<br>`:""}${esc(p.address)} · ${esc(p.neighbourhood)}<br><b>${fmt(p.d)}</b> ${t().straight}${p.hours?`<br>🕐 ${esc(p.hours)}`:""}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">${t().go}</a>`}
 function render(){
  syncURL();
  layer.clearLayers();markers={};
@@ -211,12 +211,12 @@ function render(){
  $("best").innerHTML=KEYS.filter(k=>active.has(k)&&best[k]).map(k=>{const p=best[k];
   return `<article class="card" style="--c:${COLORS[k]}"><div class="cat">${t().cats[k]}</div><div class="name">${esc(p.name)}</div>
   <div class="dist" style="color:${COLORS[k]}">${fmt(p.d)}</div>
-  <div class="small">${esc(p.address)} · ${esc(p.neighbourhood)} · ${esc(p.district)}${p.hours?`<br>🕐 ${esc(p.hours)}`:""}</div>
+  <div class="small">${p.lines?`🚏 ${esc(p.lines)}<br>`:""}${esc(p.address)} · ${esc(p.neighbourhood)} · ${esc(p.district)}${p.hours?`<br>🕐 ${esc(p.hours)}`:""}</div>
   <a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">${t().go}</a></article>`}).join("")
   ||`<div class="empty">${t().none}</div>`;
  $("list").innerHTML=near.slice(0,30).map(p=>
   `<div class="item" role="button" tabindex="0" data-lat="${p.lat}" data-lon="${p.lon}"><span class="dot" style="background:${COLORS[p.type]}"></span>
-   <span class="grow"><span class="name">${esc(p.name)}</span><br><span class="small">${t().cats[p.type]} · ${esc(p.address)} · ${esc(p.neighbourhood)}</span></span>
+   <span class="grow"><span class="name">${esc(p.name)}</span><br><span class="small">${t().cats[p.type]}${p.lines?" · 🚏 "+esc(p.lines):""} · ${esc(p.address)} · ${esc(p.neighbourhood)}</span></span>
    <span class="d">${fmt(p.d)}</span><button class="star" data-fav="${esc(favKey(p))}" aria-label="⭐" aria-pressed="${favs.has(favKey(p))}">${favs.has(favKey(p))?"⭐":"☆"}</button></div>`).join("")
   ||`<div class="empty">${t().none}</div>`;
  document.querySelectorAll(".star").forEach(b=>b.onclick=e=>{e.stopPropagation();

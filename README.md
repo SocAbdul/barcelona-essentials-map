@@ -1,8 +1,8 @@
 # BCN SOS — Barcelona Essentials Map
 
-![BCN SOS cover: map of 4,521 official points in Barcelona — 1,760 drinking fountains, only 165 public toilets, 620 free wifi points, 568 climate shelters](assets/cover.png)
+![BCN SOS cover: map of 12,369 official points in Barcelona — 1,760 drinking fountains, only 165 public toilets, 620 free wifi points, 568 climate shelters](assets/cover.png)
 
-**Water, a toilet, free wifi or a cool place to shelter — near you, in 30 seconds.**
+**Everything essential in Barcelona — water, toilet, wifi, shelter, metro, bus, pharmacy — near you, in 30 seconds.**
 Free, no sign-up, built only from official Ajuntament de Barcelona open data.
 
 👉 **Try it:** open [`index.html`](index.html) in any browser (or the GitHub Pages
@@ -16,7 +16,7 @@ You land in Barcelona, your bottle is empty, your phone has no data, it is
 but scattered across four separate datasets nobody opens on the street.
 This project crosses them into one map a non-technical person can use.
 
-## What it crosses (official data, accessed 2026-12-29)
+## What it crosses (official data, accessed 2026-12-29/30)
 - 💧 **1,760 drinking fountains** (`fonts`)
 - 🚻 **165 public toilets** (`lavabos-publics`)
 - 📶 **620 free wifi points** (`punts-wifi`, deduplicated)
@@ -25,11 +25,19 @@ This project crosses them into one map a non-technical person can use.
   🏥 **62 primary/urgent care (CAP/CUAP)**, ♻️ **34 green points**,
   🛝 **939 play areas**, 🐕 **92 dog areas**
 
-**4,521 points across 11 official layers**, grouped in the tool as
-Essentials / Facilities / Neighbourhood & family, with heat mode, favourites,
-radius statistics and CA/ES/EN. Installable as a basic PWA.
+- 🚇 **138 metro stations**, 🚌 **2,384 bus stops** (with lines), 🚊 **55 tram stops**,
+  🚆 **33 FGC** + **26 Rodalies** stations, 🚲 **548 Bicing stations**,
+  🚕 **293 taxi ranks**, 🅿️ **3,236 bike-parking points**
+- 💊 **1,020 pharmacies** (official list with hours; not an on-duty rota),
+  🔌 **115 EV charging points**
 
-Source: Open Data BCN, Ajuntament de Barcelona, **CC BY 4.0**.
+**12,369 points across 21 official layers**, grouped in the tool as
+Essentials / Transport / Facilities / Neighbourhood & family, with heat mode,
+favourites, radius statistics and CA/ES/EN. Installable as a basic PWA.
+Transport accesses/line-at-stop records are aggregated to stations/stops;
+Bicing comes from the operator GBFS feed (B:SM), the rest from Open Data BCN.
+
+Sources: Open Data BCN, Ajuntament de Barcelona, **CC BY 4.0**; Bicing station list via B:SM GBFS.
 Full provenance and limitations: [`docs/SOURCES.md`](docs/SOURCES.md).
 Spanish quick guide: [`docs/GUIA-ES.md`](docs/GUIA-ES.md).
 
