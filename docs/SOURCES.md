@@ -25,3 +25,22 @@ listed public WCs.
   those two layers as "official list", not a guarantee of opening hours.
 - Distances in the tool are straight-line, not walking routes.
 - No opening-hours parsing yet (the source timetable field is HTML).
+
+## Layers added 2026-12-29 (v3, same official source, CC BY 4.0)
+
+| Layer | Dataset | Filter | Records used |
+|---|---|---|---:|
+| Libraries | `culturailleure-bibliotequesimuseus` | Biblioteques / Biblioteques municipals | 186 |
+| Civic centres | `equipament-cultura-i-lleure` | Centres cívics | 52 |
+| Municipal markets | `mercats-municipals` | Mercats municipals | 43 |
+| Primary/urgent care | `sanitat-hospitals-atencio-primaria` | CAPs + CUAPs | 62 |
+| Green points | `punts-verds` + `mediambient-puntsverdsbarri` | zone + neighbourhood | 34 |
+| Play areas | `equipament-cultura-i-lleure` | Àrees de jocs infantils | 939 |
+| Dog areas | `arees-esbarjo-gossos-bcn` | all | 92 |
+
+Total snapshot: 4,521 points across 11 layers. Opening hours shown where the
+official timetable field exists (HTML stripped to text, truncated).
+Note: `equipament-sanitat` CAP rows carry no coordinates, so health uses
+`sanitat-hospitals-atencio-primaria` instead. Libraries include specialised
+and university libraries listed in the official guide, not only the municipal
+network. No OAC layer: no verified geolocated dataset was found in this pass.

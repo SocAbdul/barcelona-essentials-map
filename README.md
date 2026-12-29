@@ -1,6 +1,6 @@
 # BCN SOS — Barcelona Essentials Map
 
-![BCN SOS cover: map of 3,113 official points in Barcelona — 1,760 drinking fountains, only 165 public toilets, 620 free wifi points, 568 climate shelters](assets/cover.png)
+![BCN SOS cover: map of 4,521 official points in Barcelona — 1,760 drinking fountains, only 165 public toilets, 620 free wifi points, 568 climate shelters](assets/cover.png)
 
 **Water, a toilet, free wifi or a cool place to shelter — near you, in 30 seconds.**
 Free, no sign-up, built only from official Ajuntament de Barcelona open data.
@@ -21,6 +21,13 @@ This project crosses them into one map a non-technical person can use.
 - 🚻 **165 public toilets** (`lavabos-publics`)
 - 📶 **620 free wifi points** (`punts-wifi`, deduplicated)
 - 🌳 **568 climate shelters** (`xarxa-refugis-climatics`)
+- 📚 **186 libraries**, 🏛️ **52 civic centres**, 🧺 **43 municipal markets**,
+  🏥 **62 primary/urgent care (CAP/CUAP)**, ♻️ **34 green points**,
+  🛝 **939 play areas**, 🐕 **92 dog areas**
+
+**4,521 points across 11 official layers**, grouped in the tool as
+Essentials / Facilities / Neighbourhood & family, with heat mode, favourites,
+radius statistics and CA/ES/EN. Installable as a basic PWA.
 
 Source: Open Data BCN, Ajuntament de Barcelona, **CC BY 4.0**.
 Full provenance and limitations: [`docs/SOURCES.md`](docs/SOURCES.md).

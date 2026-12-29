@@ -4,8 +4,10 @@
 <title>BCN SOS — Aigua, lavabo, wifi i refugi climàtic a prop teu</title>
 <meta name="description" content="Mapa gratuït amb dades oficials de l'Ajuntament de Barcelona: fonts d'aigua potable, lavabos públics, wifi gratuït i refugis climàtics a prop teu. Sense registre.">
 <meta property="og:title" content="BCN SOS — Barcelona Essentials Map">
-<meta property="og:description" content="3.113 punts oficials en un sol mapa: aigua, lavabo, wifi i refugi climàtic a prop teu.">
+<meta property="og:description" content="{total} punts oficials en un sol mapa: aigua, lavabo, wifi i refugi climàtic a prop teu.">
 <meta property="og:image" content="https://socabdul.github.io/barcelona-essentials-map/assets/cover.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b5cad">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🆘</text></svg>">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -30,22 +32,22 @@ button,select,input{font:inherit;font-size:15px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
 select,input[type=search]{padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 input[type=search]{flex:1 1 200px;min-width:0}
-#filters{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-@media(min-width:700px){#filters{grid-template-columns:repeat(4,1fr)}}
-.chip{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:9px 10px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:800;font-size:15px;line-height:1.15;text-align:center;transition:all .15s}
+#filters{display:block}
+.fgroup{margin-top:10px}
+.fgroup h3{margin:0 0 6px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:700px){.fgrid{grid-template-columns:repeat(4,1fr)}}
+.chip{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:9px 10px;border-radius:999px;border:2px solid var(--c,#999);background:#fff;cursor:pointer;font-weight:800;font-size:15px;line-height:1.15;text-align:center;color:var(--c,#333);transition:all .15s}
 .chip .n{font-weight:700;font-size:13px;opacity:.85;white-space:nowrap}
-.chip[data-k=water]{color:var(--water);border-color:var(--water)}
-.chip[data-k=toilet]{color:var(--toilet);border-color:var(--toilet)}
-.chip[data-k=wifi]{color:var(--wifi);border-color:var(--wifi)}
-.chip[data-k=shelter]{color:var(--shelter);border-color:var(--shelter)}
-.chip[data-k=water][aria-pressed="true"]{background:var(--water)}
-.chip[data-k=toilet][aria-pressed="true"]{background:var(--toilet)}
-.chip[data-k=wifi][aria-pressed="true"]{background:var(--wifi)}
-.chip[data-k=shelter][aria-pressed="true"]{background:var(--shelter)}
-/* Texto blanco sobre el color: especificidad mayor que las reglas de color por categoría */
-.chip[data-k][aria-pressed="true"]{color:#fff}
-.chip[data-k][aria-pressed="true"] .n{color:#fff;opacity:.92}
+.chip[aria-pressed="true"]{background:var(--c);color:#fff}
+.chip[aria-pressed="true"] .n{color:#fff;opacity:.92}
 .chip[aria-pressed="false"]{background:#fff;opacity:.55;border-style:dashed}
+.btn.heat{background:#fff3e0;border-color:#e06c00;color:#9a4a00}
+.btn[aria-pressed="true"].toggle{background:var(--ink);color:#fff;border-color:var(--ink)}
+#stats{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:0 0 12px;font-size:14.5px;line-height:1.55}
+#stats b{color:var(--ink)}
+.star{border:0;background:transparent;font-size:20px;cursor:pointer;padding:4px;flex:none;color:#c9a227}
+details.panel summary{cursor:pointer;font-weight:800;font-size:16px;padding:2px 0}
 .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;flex-wrap:wrap}
 .seg button{border:0;background:transparent;padding:7px 12px;border-radius:999px;font-weight:700;color:var(--muted);cursor:pointer;font-size:14px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -56,8 +58,7 @@ input[type=search]{flex:1 1 200px;min-width:0}
 h2{font-size:20px;margin:26px 0 12px;letter-spacing:-.01em}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--line);border-radius:var(--radius);padding:14px}
-.card.water{border-top-color:var(--water)}.card.toilet{border-top-color:var(--toilet)}
-.card.wifi{border-top-color:var(--wifi)}.card.shelter{border-top-color:var(--shelter)}
+.card{border-top-color:var(--c,var(--line))}
 .card .cat{font-weight:800;font-size:14px}
 .card .name{font-weight:700;font-size:17px;margin:4px 0;line-height:1.3}
 .card .dist{font-size:24px;font-weight:900;letter-spacing:-.02em}
@@ -95,8 +96,10 @@ footer a{color:var(--accent);font-weight:700}
 <button class="btn primary" id="geo"></button>
 <select id="preset" aria-label="Lloc"></select>
 <button class="btn" id="share"></button>
+<button class="btn heat" id="heat"></button>
+<button class="btn toggle" id="favonly" aria-pressed="false"></button>
 </div>
-<div class="row" id="filters" role="group"></div>
+<details id="morefilters" open><summary id="t-filters">Filtres / Filtros / Filters</summary><div id="filters" role="group"></div></details>
 <div class="row">
 <span class="label" id="t-dist"></span>
 <span class="seg" id="distseg"></span>
@@ -107,6 +110,7 @@ footer a{color:var(--accent);font-weight:700}
 </section>
 
 <p id="status" aria-live="polite"></p>
+<div id="stats" aria-live="polite"></div>
 <div id="map" role="application" aria-label="Mapa"></div>
 
 <h2 id="t-nearest"></h2>
@@ -121,39 +125,45 @@ footer a{color:var(--accent);font-weight:700}
 <script src="data/places.js"></script>
 <script>
 const I18N={
-ca:{title:"aigua, lavabo, wifi i refugi a prop teu",sub:"3.113 punts oficials de l'Ajuntament de Barcelona en un sol mapa. Gratuït i sense registre. Toca el mapa o usa la teva ubicació.",
+ca:{title:"aigua, lavabo, wifi i refugi a prop teu",sub:"{total} punts oficials de l'Ajuntament de Barcelona en un sol mapa. Gratuït i sense registre. Toca el mapa o usa la teva ubicació.",
 geo:"📍 A prop meu",share:"🔗 Compartir",shared:"Enllaç copiat ✓",dist:"Distància",all:"Tot",district:"Tots els districtes",search:"Cerca carrer, barri o lloc…",reset:"↺ Reinicia",
 nearest:"El més proper de cada tipus",list:"Resultats, del més proper al més lluny",go:"Com arribar-hi →",straight:"en línia recta",
 showing:(n,t)=>`Mostrant <b>${n}</b> de <b>${t}</b> punts`,near:(d)=>`a menys de <b>${d}</b> del punt triat`,none:"Cap punt amb aquests filtres. Prova amb més distància o activa més categories.",
 you:"Tu / punt triat",geoErr:"No s'ha pogut obtenir la teva ubicació. Tria un lloc o toca el mapa.",
-cats:{water:"💧 Aigua potable",toilet:"🚻 Lavabo públic",wifi:"📶 Wifi gratuït",shelter:"🌳 Refugi climàtic"},
-short:{water:"💧 Aigua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 Refugis"},
-footer:`Dades: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, consultades el 29-12-2026. La distància és en línia recta; comprova els horaris al lloc. Fet per Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">codi i fonts a GitHub</a>. Si un punt ja no existeix o en falta un, digues-ho als issues: així millora per a tothom.`},
-es:{title:"agua, baño, wifi y refugio cerca de ti",sub:"3.113 puntos oficiales del Ajuntament de Barcelona en un solo mapa. Gratis y sin registro. Toca el mapa o usa tu ubicación.",
+cats:{water:"💧 Aigua potable",toilet:"🚻 Lavabo públic",wifi:"📶 Wifi gratuït",shelter:"🌳 Refugi climàtic",library:"📚 Biblioteca",civic:"🏛️ Centre cívic",market:"🧺 Mercat municipal",health:"🏥 CAP / urgències",green:"♻️ Punt verd",play:"🛝 Àrea de jocs infantils",dogs:"🐕 Àrea de gossos"},
+short:{water:"💧 Aigua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 Refugis",library:"📚 Biblioteques",civic:"🏛️ Centres cívics",market:"🧺 Mercats",health:"🏥 CAP / salut",green:"♻️ Punts verds",play:"🛝 Jocs infantils",dogs:"🐕 Àrees de gossos"},
+filters:"Filtres per categoria",groups:["Essencials","Equipaments","Barri i família"],heat:"🌡️ Mode calor",favs:"⭐ Preferits",statsT:"Dins del radi triat",missing:"Sense cobertura en aquest radi",nearestIs:"el més proper és a",hours:"Horari (font oficial)",
+footer:`11 capes oficials (aigua, lavabos, wifi, refugis, biblioteques, centres cívics, mercats, CAP, punts verds, jocs infantils i àrees de gossos). Dades: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, consultades el 29-12-2026. La distància és en línia recta; comprova els horaris al lloc. Fet per Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">codi i fonts a GitHub</a>. Si un punt ja no existeix o en falta un, digues-ho als issues: així millora per a tothom.`},
+es:{title:"agua, baño, wifi y refugio cerca de ti",sub:"{total} puntos oficiales del Ajuntament de Barcelona en un solo mapa. Gratis y sin registro. Toca el mapa o usa tu ubicación.",
 geo:"📍 Cerca de mí",share:"🔗 Compartir",shared:"Enlace copiado ✓",dist:"Distancia",all:"Todo",district:"Todos los distritos",search:"Busca calle, barrio o lugar…",reset:"↺ Reiniciar",
 nearest:"Lo más cercano de cada tipo",list:"Resultados, del más cercano al más lejano",go:"Cómo llegar →",straight:"en línea recta",
 showing:(n,t)=>`Mostrando <b>${n}</b> de <b>${t}</b> puntos`,near:(d)=>`a menos de <b>${d}</b> del punto elegido`,none:"Ningún punto con estos filtros. Prueba con más distancia o activa más categorías.",
 you:"Tú / punto elegido",geoErr:"No se pudo obtener tu ubicación. Elige un lugar o toca el mapa.",
-cats:{water:"💧 Agua potable",toilet:"🚻 Lavabo público",wifi:"📶 Wifi gratuito",shelter:"🌳 Refugio climático"},
-short:{water:"💧 Agua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 Refugios"},
-footer:`Datos: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, consultados el 29-12-2026. La distancia es en línea recta; comprueba horarios en el sitio. Hecho por Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">código y fuentes en GitHub</a>. Si un punto ya no existe o falta uno, dilo en los issues: así mejora para todos.`},
-en:{title:"water, toilet, wifi and shelter near you",sub:"3,113 official City of Barcelona points on one map. Free, no sign-up. Tap the map or use your location.",
+cats:{water:"💧 Agua potable",toilet:"🚻 Lavabo público",wifi:"📶 Wifi gratuito",shelter:"🌳 Refugio climático",library:"📚 Biblioteca",civic:"🏛️ Centro cívico",market:"🧺 Mercado municipal",health:"🏥 CAP / urgencias",green:"♻️ Punto verde",play:"🛝 Área de juegos infantiles",dogs:"🐕 Área de perros"},
+short:{water:"💧 Agua",toilet:"🚻 Lavabos",wifi:"📶 Wifi",shelter:"🌳 Refugios",library:"📚 Bibliotecas",civic:"🏛️ Centros cívicos",market:"🧺 Mercados",health:"🏥 CAP / salud",green:"♻️ Puntos verdes",play:"🛝 Juegos infantiles",dogs:"🐕 Áreas de perros"},
+filters:"Filtros por categoría",groups:["Esenciales","Equipamientos","Barrio y familia"],heat:"🌡️ Modo calor",favs:"⭐ Favoritos",statsT:"Dentro del radio elegido",missing:"Sin cobertura en este radio",nearestIs:"el más cercano está a",hours:"Horario (fuente oficial)",
+footer:`11 capas oficiales (agua, lavabos, wifi, refugios, bibliotecas, centros cívicos, mercados, CAP, puntos verdes, juegos infantiles y áreas de perros). Datos: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, consultados el 29-12-2026. La distancia es en línea recta; comprueba horarios en el sitio. Hecho por Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">código y fuentes en GitHub</a>. Si un punto ya no existe o falta uno, dilo en los issues: así mejora para todos.`},
+en:{title:"water, toilet, wifi and shelter near you",sub:"{total} official City of Barcelona points on one map. Free, no sign-up. Tap the map or use your location.",
 geo:"📍 Near me",share:"🔗 Share",shared:"Link copied ✓",dist:"Distance",all:"All",district:"All districts",search:"Search street, neighbourhood or place…",reset:"↺ Reset",
 nearest:"Nearest of each kind",list:"Results, nearest first",go:"Directions →",straight:"straight-line",
 showing:(n,t)=>`Showing <b>${n}</b> of <b>${t}</b> points`,near:(d)=>`within <b>${d}</b> of the chosen point`,none:"No points match these filters. Try a wider distance or switch more categories on.",
 you:"You / chosen point",geoErr:"Could not get your location. Pick a place or tap the map.",
-cats:{water:"💧 Drinking water",toilet:"🚻 Public toilet",wifi:"📶 Free wifi",shelter:"🌳 Climate shelter"},
-short:{water:"💧 Water",toilet:"🚻 Toilets",wifi:"📶 Wifi",shelter:"🌳 Shelters"},
-footer:`Data: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, accessed 2026-12-29. Distances are straight-line; check opening hours on site. Made by Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">code and sources on GitHub</a>. If a point no longer exists or one is missing, say so in the issues: that is how it improves for everyone.`}
+cats:{water:"💧 Drinking water",toilet:"🚻 Public toilet",wifi:"📶 Free wifi",shelter:"🌳 Climate shelter",library:"📚 Library",civic:"🏛️ Civic centre",market:"🧺 Municipal market",health:"🏥 Primary care / urgent care",green:"♻️ Green point",play:"🛝 Children's play area",dogs:"🐕 Dog area"},
+short:{water:"💧 Water",toilet:"🚻 Toilets",wifi:"📶 Wifi",shelter:"🌳 Shelters",library:"📚 Libraries",civic:"🏛️ Civic centres",market:"🧺 Markets",health:"🏥 Health / CAP",green:"♻️ Green points",play:"🛝 Play areas",dogs:"🐕 Dog areas"},
+filters:"Category filters",groups:["Essentials","Facilities","Neighbourhood & family"],heat:"🌡️ Heat mode",favs:"⭐ Favourites",statsT:"Within the chosen radius",missing:"No coverage in this radius",nearestIs:"nearest is",hours:"Opening hours (official source)",
+footer:`11 official layers (water, toilets, wifi, shelters, libraries, civic centres, markets, primary care, green points, play areas and dog areas). Data: <a href="https://opendata-ajuntament.barcelona.cat" target="_blank" rel="noopener">Open Data BCN</a> (Ajuntament de Barcelona), CC BY 4.0, accessed 2026-12-29. Distances are straight-line; check opening hours on site. Made by Abdullah Fasih — <a href="https://github.com/SocAbdul/barcelona-essentials-map" target="_blank" rel="noopener">code and sources on GitHub</a>. If a point no longer exists or one is missing, say so in the issues: that is how it improves for everyone.`}
 };
-const COLORS={water:"#0b7fd4",toilet:"#8b3fa0",wifi:"#0a9455",shelter:"#e06c00"};
+const COLORS={water:"#0b7fd4",toilet:"#8b3fa0",wifi:"#0a9455",shelter:"#e06c00",library:"#5e60ce",civic:"#00695c",market:"#8d6e00",health:"#c62828",green:"#558b2f",play:"#ad1457",dogs:"#6d4c41"};
+const GROUPS=[["water","toilet","wifi","shelter"],["library","civic","market","health"],["green","play","dogs"]];
 const KEYS=Object.keys(COLORS);
 const PRESETS=[["Sagrada Família",41.4036,2.1744],["Plaça de Catalunya",41.3874,2.1686],["Park Güell",41.4145,2.1527],["Estació de Sants",41.3790,2.1400],["La Barceloneta",41.3754,2.1901],["Camp Nou",41.3809,2.1228],["Glòries",41.4036,2.1865]];
 const DISTS=[300,500,1000,2000,0];
 const params=new URLSearchParams(location.search);
 let lang=I18N[params.get("lang")]?params.get("lang"):(navigator.language||"ca").slice(0,2);
 if(!I18N[lang])lang="ca";
-let origin=[41.4036,2.1744],active=new Set(KEYS),maxD=1000,district="",query="";
+let origin=[41.4036,2.1744],active=new Set(GROUPS[0]),maxD=1000,district="",query="",favOnly=false;
+let favs=new Set(JSON.parse(localStorage.getItem("bcnsos-favs")||"[]"));
+const favKey=p=>p.type+"|"+p.name+"|"+p.lat+"|"+p.lon;
 if(params.get("lat")&&params.get("lon"))origin=[+params.get("lat"),+params.get("lon")];
 if(params.get("cats"))active=new Set(params.get("cats").split(",").filter(k=>KEYS.includes(k)));
 if(params.get("d")!==null&&DISTS.includes(+params.get("d")))maxD=+params.get("d");
@@ -170,12 +180,12 @@ function syncURL(){const p=new URLSearchParams({lang,lat:origin[0].toFixed(5),lo
 history.replaceState(null,"","?"+p)}
 function filtered(){
  const q=norm(query.trim());
- return PLACES.filter(p=>active.has(p.type)&&(!district||p.district===district)
+ return PLACES.filter(p=>(!favOnly||favs.has(favKey(p)))&&active.has(p.type)&&(!district||p.district===district)
   &&(!q||norm(p.name+" "+p.address+" "+p.neighbourhood+" "+p.district).includes(q)))
   .map(p=>({...p,d:distM(origin,[p.lat,p.lon])}))
   .filter(p=>!maxD||p.d<=maxD).sort((a,b)=>a.d-b.d);
 }
-function popup(p){return `<b>${t().cats[p.type]}</b><br><b>${esc(p.name)}</b><br>${esc(p.address)} · ${esc(p.neighbourhood)}<br><b>${fmt(p.d)}</b> ${t().straight}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">${t().go}</a>`}
+function popup(p){return `<b>${t().cats[p.type]}</b><br><b>${esc(p.name)}</b><br>${esc(p.address)} · ${esc(p.neighbourhood)}<br><b>${fmt(p.d)}</b> ${t().straight}${p.hours?`<br>🕐 ${esc(p.hours)}`:""}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">${t().go}</a>`}
 function render(){
  syncURL();
  layer.clearLayers();markers={};
@@ -187,18 +197,27 @@ function render(){
    .addTo(layer).bindPopup(popup(p));markers[p.lat+","+p.lon]=m});
  $("status").innerHTML=t().showing(Math.min(near.length,300).toLocaleString(lang),near.length.toLocaleString(lang))
    +(maxD?" · "+t().near(fmt(maxD)):"");
+ const cnt={};near.forEach(p=>cnt[p.type]=(cnt[p.type]||0)+1);
+ const miss=KEYS.filter(k=>active.has(k)&&!cnt[k]).map(k=>{
+   let bd=1e12;PLACES.forEach(p=>{if(p.type===k)bd=Math.min(bd,distM(origin,[p.lat,p.lon]))});
+   return `${t().short[k]}: ${t().nearestIs} <b>${fmt(bd)}</b>`});
+ $("stats").innerHTML=`<b>${t().statsT}:</b> `+KEYS.filter(k=>active.has(k)).map(k=>`${t().short[k]} <b>${(cnt[k]||0).toLocaleString(lang)}</b>`).join(" · ")
+   +(miss.length?`<br>⚠️ <b>${t().missing}:</b> `+miss.join(" · "):"");
  const best={};near.forEach(p=>{if(!best[p.type])best[p.type]=p});
  $("best").innerHTML=KEYS.filter(k=>active.has(k)&&best[k]).map(k=>{const p=best[k];
-  return `<article class="card ${k}"><div class="cat">${t().cats[k]}</div><div class="name">${esc(p.name)}</div>
+  return `<article class="card" style="--c:${COLORS[k]}"><div class="cat">${t().cats[k]}</div><div class="name">${esc(p.name)}</div>
   <div class="dist" style="color:${COLORS[k]}">${fmt(p.d)}</div>
-  <div class="small">${esc(p.address)} · ${esc(p.neighbourhood)} · ${esc(p.district)}</div>
+  <div class="small">${esc(p.address)} · ${esc(p.neighbourhood)} · ${esc(p.district)}${p.hours?`<br>🕐 ${esc(p.hours)}`:""}</div>
   <a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">${t().go}</a></article>`}).join("")
   ||`<div class="empty">${t().none}</div>`;
  $("list").innerHTML=near.slice(0,30).map(p=>
-  `<button class="item" data-lat="${p.lat}" data-lon="${p.lon}"><span class="dot" style="background:${COLORS[p.type]}"></span>
+  `<div class="item" role="button" tabindex="0" data-lat="${p.lat}" data-lon="${p.lon}"><span class="dot" style="background:${COLORS[p.type]}"></span>
    <span class="grow"><span class="name">${esc(p.name)}</span><br><span class="small">${t().cats[p.type]} · ${esc(p.address)} · ${esc(p.neighbourhood)}</span></span>
-   <span class="d">${fmt(p.d)}</span></button>`).join("")
+   <span class="d">${fmt(p.d)}</span><button class="star" data-fav="${esc(favKey(p))}" aria-label="⭐" aria-pressed="${favs.has(favKey(p))}">${favs.has(favKey(p))?"⭐":"☆"}</button></div>`).join("")
   ||`<div class="empty">${t().none}</div>`;
+ document.querySelectorAll(".star").forEach(b=>b.onclick=e=>{e.stopPropagation();
+   favs.has(b.dataset.fav)?favs.delete(b.dataset.fav):favs.add(b.dataset.fav);
+   localStorage.setItem("bcnsos-favs",JSON.stringify([...favs]));render()});
  document.querySelectorAll(".item").forEach(el=>el.onclick=()=>{
    const lat=+el.dataset.lat,lon=+el.dataset.lon;map.setView([lat,lon],17);
    const m=markers[lat+","+lon];if(m)m.openPopup();
@@ -206,18 +225,23 @@ function render(){
 }
 function buildControls(){
  document.documentElement.lang=lang;
- $("t-title").textContent="— "+t().title;$("t-sub").textContent=t().sub;
+ $("t-title").textContent="— "+t().title;$("t-sub").textContent=t().sub.replace("{total}",SUMMARY.total_places.toLocaleString(lang));
+ $("t-filters").textContent=t().filters;$("heat").textContent=t().heat;$("favonly").textContent=t().favs+" ("+favs.size+")";
  $("geo").textContent=t().geo;$("share").textContent=t().share;
  $("t-dist").textContent=t().dist;$("q").placeholder=t().search;$("reset").textContent=t().reset;
  $("t-nearest").textContent=t().nearest;$("t-list").textContent=t().list;
  $("t-footer").innerHTML=t().footer;
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
  const f=$("filters");f.innerHTML="";
- KEYS.forEach(k=>{const b=document.createElement("button");b.className="chip";b.dataset.k=k;
-  b.setAttribute("aria-pressed",active.has(k));
-  b.innerHTML=`${t().short[k]} <span class="n">· ${SUMMARY.counts[k].toLocaleString(lang)}</span>`;
-  b.onclick=()=>{active.has(k)?active.delete(k):active.add(k);b.setAttribute("aria-pressed",active.has(k));render()};
-  f.appendChild(b)});
+ GROUPS.forEach((g,gi)=>{const wrap=document.createElement("div");wrap.className="fgroup";
+  wrap.innerHTML=`<h3>${t().groups[gi]}</h3>`;const grid=document.createElement("div");grid.className="fgrid";
+  g.forEach(k=>{const b=document.createElement("button");b.className="chip";b.dataset.k=k;
+   b.style.setProperty("--c",COLORS[k]);
+   b.setAttribute("aria-pressed",active.has(k));
+   b.innerHTML=`${t().short[k]} <span class="n">· ${SUMMARY.counts[k].toLocaleString(lang)}</span>`;
+   b.onclick=()=>{active.has(k)?active.delete(k):active.add(k);b.setAttribute("aria-pressed",active.has(k));render()};
+   grid.appendChild(b)});
+  wrap.appendChild(grid);f.appendChild(wrap)});
  const seg=$("distseg");seg.innerHTML="";
  DISTS.forEach(d=>{const b=document.createElement("button");b.textContent=d?fmt(d):t().all;
   b.setAttribute("aria-pressed",maxD===d);
@@ -234,7 +258,9 @@ document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.datas
 $("preset").onchange=e=>{origin=e.target.value.split(",").map(Number);map.setView(origin,15);render()};
 $("district").onchange=e=>{district=e.target.value;render()};
 let qt;$("q").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{query=e.target.value;render()},180)};
-$("reset").onclick=()=>{active=new Set(KEYS);maxD=1000;district="";query="";$("q").value="";buildControls();render()};
+$("heat").onclick=()=>{active=new Set(["shelter","water"]);buildControls();render()};
+$("favonly").onclick=()=>{favOnly=!favOnly;$("favonly").setAttribute("aria-pressed",favOnly);render()};
+$("reset").onclick=()=>{active=new Set(GROUPS[0]);favOnly=false;$("favonly").setAttribute("aria-pressed","false");maxD=1000;district="";query="";$("q").value="";buildControls();render()};
 $("geo").onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(
  pos=>{origin=[pos.coords.latitude,pos.coords.longitude];map.setView(origin,16);render()},
  ()=>alert(t().geoErr),{enableHighAccuracy:true,timeout:10000}):alert(t().geoErr);
@@ -243,5 +269,7 @@ $("share").onclick=async()=>{syncURL();const url=location.href;
  else{await navigator.clipboard.writeText(url);$("share").textContent=t().shared;
   setTimeout(()=>$("share").textContent=t().share,2200)}};
 map.on("click",e=>{origin=[e.latlng.lat,e.latlng.lng];render()});
+if(innerWidth<700)$("morefilters").open=false;
 buildControls();render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
