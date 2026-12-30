@@ -5,15 +5,15 @@
 **Everything essential in Barcelona — water, toilet, wifi, shelter, metro, bus, pharmacy — near you, in 30 seconds.**
 Free, no sign-up, built only from official Ajuntament de Barcelona open data.
 
-👉 **Try it:** open [`index.html`](index.html) in any browser (or the GitHub Pages
-version linked in the repo description), tap **«Usar mi ubicación»**, and you get
+👉 **Try it:** open the live tool at https://socabdul.github.io/barcelona-essentials-map/
+(or [`index.html`](index.html) locally), tap **«Usar mi ubicación»**, and you get
 the nearest point of each kind with distance and directions. No account, nothing
 to install.
 
 ## The problem
 You land in Barcelona, your bottle is empty, your phone has no data, it is
 35 °C — or you simply need a toilet. The city actually publishes all of this,
-but scattered across four separate datasets nobody opens on the street.
+but scattered across many separate datasets nobody opens on the street.
 This project crosses them into one map a non-technical person can use.
 
 ## What it crosses (official data, accessed 2026-12-29/30)
@@ -40,6 +40,15 @@ Bicing comes from the operator GBFS feed (B:SM), the rest from Open Data BCN.
 Sources: Open Data BCN, Ajuntament de Barcelona, **CC BY 4.0**; Bicing station list via B:SM GBFS.
 Full provenance and limitations: [`docs/SOURCES.md`](docs/SOURCES.md).
 Spanish quick guide: [`docs/GUIA-ES.md`](docs/GUIA-ES.md).
+
+## Version v4 (2026-12-30)
+Public transport added (metro, bus with lines, tram, FGC, Rodalies, Bicing,
+taxi ranks, bike parking, EV charging) plus pharmacies, libraries, civic
+centres, markets, primary/urgent care, green points, play and dog areas:
+**12,369 points across 21 official layers**, open filters with names and
+counters, search by postcode / neighbourhood / street / station, CA/ES/EN,
+mobile first, heat mode toggle, versioned cache. Offered free to the
+Ajuntament de Barcelona for its official channels.
 
 ## Verified findings
 - **Toilets are the scarce essential:** 1,760 fountains vs only **165 public
@@ -76,7 +85,7 @@ hours are not parsed yet (help welcome, see issues).
 Try it with a real case — your street, your trip, your grandparents' barrio —
 and open an issue if a point is missing, closed or wrong. Especially welcome:
 opening-hours parsing, Catalan/English UI, accessibility (step-free toilets),
-and adding pharmacies or shaded benches from official sources.
+and adding shaded benches from official sources.
 
 ## Licence
 Code: MIT (`LICENSE`). Data and documentation: CC BY 4.0, attribution to
