@@ -67,24 +67,29 @@ Ajuntament de Barcelona for its official channels.
   deduplicates, normalises district names, writes `data/places.json`,
   `data/places.js` and `data/summary.json`.
 - `scripts/make_cover.py` — regenerates the cover image from the real points.
-- `tests/test_data.py` — haversine, deduplication and snapshot integrity tests.
+- `tests/test_data.py` — distances, deduplication, timetable examples and snapshot checks.
 
 ```bash
 python3 scripts/fetch_data.py   # refresh the snapshot from Open Data BCN
-python3 -m pytest tests/ -q     # run the tests (3 tests, pytest-compatible)
+python3 -m pytest tests/ -q     # run the tests
 python3 -m http.server          # then open http://localhost:8000
 ```
 
 ## Honest limitations
 Snapshot, not live: a fountain can be broken, a toilet closed. Distances are
 straight-line, not walking routes. The toilets dataset metadata is from 2023
-and the wifi layer uses the CSV resource — see `docs/SOURCES.md`. Opening
-hours are not parsed yet (help welcome, see issues).
+and the wifi layer uses the CSV resource — see `docs/SOURCES.md`.
+
+The nearest toilet and climate shelter cards show a short schedule when the
+city publishes simple weekly hours. Breaks and Saturday hours stay separate.
+A missing line means the schedule is unavailable or too complex to summarise.
+Check the map popup for complete seasonal or holiday information when available.
+Always check opening times on site.
 
 ## Collaborate
 Try it with a real case — your street, your trip, your grandparents' barrio —
 and open an issue if a point is missing, closed or wrong. Especially welcome:
-opening-hours parsing, Catalan/English UI, accessibility (step-free toilets),
+more timetable examples, Catalan/English UI, accessibility (step-free toilets),
 and adding shaded benches from official sources.
 
 ## Licence
