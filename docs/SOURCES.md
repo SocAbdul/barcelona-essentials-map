@@ -24,7 +24,15 @@ listed public WCs.
   wifi CSV resource used here is older than the newest ZIP release; treat
   those two layers as "official list", not a guarantee of opening hours.
 - Distances in the tool are straight-line, not walking routes.
-- No opening-hours parsing yet (the source timetable field is HTML).
+- For toilets and climate shelters, the nearest cards use complete weekly
+  schedules from the official HTML `timetable` field. The fetch script
+  recognises up to two non-overlapping day groups and two time intervals
+  per group. It writes the matching schedules to `window.SHORT_HOURS` in
+  `data/places.js`. The original place records stay unchanged.
+- Cards omit uncertain hours, including holidays, seasonal rules, times
+  relative to sunset and overnight intervals. Map popups can show the
+  original text for these schedules. Both omit text at the 220-character
+  cutoff because the source may continue beyond that point.
 
 ## Layers added 2026-12-29 (v3, same official source, CC BY 4.0)
 

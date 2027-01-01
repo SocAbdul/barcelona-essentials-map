@@ -78,6 +78,8 @@ def fnum(v):
     except (TypeError, ValueError):
         return None
 
+MAX_HOURS_LENGTH = 220
+
 def clean_timetable(raw):
     if not raw:
         return ""
@@ -85,7 +87,70 @@ def clean_timetable(raw):
     txt = html.unescape(txt)
     txt = re.sub(r"\s+", " ", txt).strip()
     txt = txt.replace("Dies Hores ", "").strip()
-    return txt[:220]
+    return txt[:MAX_HOURS_LENGTH]
+
+# Day labels in the two-column "Dies / Hores" timetables. Only combine
+# separate rows when they cover disjoint days in the same week.
+DAY_GROUPS = {
+    "Cada dia": "daily", "Tots els dies": "daily",
+    "De dilluns a diumenge": "daily", "De dilluns a diumenges": "daily",
+    "De dilluns a dijous": "monThu", "De dilluns a divendres": "monFri",
+    "De dilluns a dissabte": "monSat", "De dilluns a dissabtes": "monSat",
+    "De dimarts a dissabte": "tueSat", "De dimarts a dissabtes": "tueSat",
+    "Divendres": "fri", "Dissabte": "sat", "Diumenge": "sun",
+    "Dissabte i diumenge": "weekend",
+}
+DAY_PAIRS = {("monThu", "fri"), ("monFri", "sat"), ("monFri", "weekend"), ("fri", "weekend")}
+CLOCK = r"[0-9]{2}:[0-5][0-9]"
+INTERVAL = rf"(?:de |d')({CLOCK}) h a ({CLOCK}) h"
+
+def short_hours(text):
+    """Accept one or two complete day groups and retain any midday break."""
+    if not text or len(text) >= MAX_HOURS_LENGTH:
+        return None
+    if text in ("Cada dia Obert 24 hores", "Tots els dies Obert 24 hores", "Cada dia 24 hores"):
+        return [["allDay", ""]]
+    pieces = re.split(r" (?=(?:Dissabte|Divendres) )", text)
+    if len(pieces) > 2:
+        return None
+    groups = []
+    for piece in pieces:
+        match = re.fullmatch(rf"(.+?) {INTERVAL}(?: i {INTERVAL})?", piece.replace(".", ":"))
+        if not match:
+            return None
+        label, start, end, start2, end2 = match.groups()
+        days = DAY_GROUPS.get(label)
+        if not days or not "00:00" <= start < end <= "24:00":
+            return None
+        if groups and (groups[0][0], days) not in DAY_PAIRS:
+            return None
+        if days == "daily" and start == "00:00" and end == "24:00" and not start2:
+            days, hours = "allDay", ""
+        else:
+            hours = f"{start}–{end}"
+        if start2:
+            if not end <= start2 < end2 <= "24:00":
+                return None
+            hours += f", {start2}–{end2}"
+        groups.append([days, hours])
+    return groups
+
+def places_js(places, summary):
+    # One translation key and time range per day group. Share repeated
+    # schedules and keep the original source text in both place snapshots.
+    hours = {}
+    for place in places:
+        text = place.get("hours")
+        if place["type"] in ("toilet", "shelter") and text and text not in hours:
+            groups = short_hours(text)
+            if groups:
+                hours[text] = groups
+    return (
+        "window.PLACES=" + json.dumps(places, ensure_ascii=False) + ";\n"
+        "window.SUMMARY=" + json.dumps(summary, ensure_ascii=False) + ";\n"
+        "window.SHORT_HOURS=" + json.dumps(hours, ensure_ascii=False, sort_keys=True) + ";\n"
+        "window.DATA_VERSION=7;\n"
+    )
 
 def normalise(kind, rows, allowed=None):
     seen, out = set(), []
@@ -263,10 +328,7 @@ def main():
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "places.json").write_text(json.dumps(places, ensure_ascii=False), encoding="utf-8")
     (ROOT / "data" / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-    (ROOT / "data" / "places.js").write_text(
-        "window.PLACES=" + json.dumps(places, ensure_ascii=False) + ";\n"
-        "window.SUMMARY=" + json.dumps(summary, ensure_ascii=False) + ";\n"
-        "window.DATA_VERSION=6;\n", encoding="utf-8")
+    (ROOT / "data" / "places.js").write_text(places_js(places, summary), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
